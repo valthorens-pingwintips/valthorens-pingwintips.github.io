@@ -577,6 +577,14 @@ const rOf = p => p.r || "vt";
 const PLACES = [
 {
 "cat": "rent",
+"name": "Caron Ski Shop",
+"why": "השכרת סקי, סנובורד וקסדות, ציוד בסיסי ופרימיום. במרכז המסחרי Caron.",
+"map": "https://www.google.com/maps/search/?api=1&query=Caron+Ski+Shop+Val+Thorens",
+"perk": "30%",
+"perkText": "30% הנחה על השכרת ציוד, בסיסי ופרימיום. אומרים בקופה שהגעתם עם פינגווין."
+},
+{
+"cat": "rent",
 "name": "Sport 2000 Eskiador",
 "why": "השכרת סקי וסנובורד, מכירת ציוד ומגפיים, התאמת מגפיים וסדנת תיקונים.",
 "map": "https://www.google.com/maps/place/SPORT+2000+ESKIADOR+VAL+THORENS+-+Location+ski+-Ski+rental/@45.296846,6.577145,17z"
@@ -745,7 +753,8 @@ PLACES.forEach((p,i) => {
   li.innerHTML = `
     <div class="top">
       <div style="min-width:0"><h3>${ph(p.name)}</h3></div>
-      
+      ${p.perk ? `<button class="perk-chip" type="button" aria-expanded="false" aria-controls="pass-${i}">הטבה ${p.perk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pass" id="pass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     </div>
     <p class="why">${txt(p.why)}</p>
     <div class="acts">
@@ -781,7 +790,7 @@ document.addEventListener("click", e => {
 
 // ---- town map: real coordinates from the team's welcome booklet ----
 const COORDS = {
- "Sport 2000 Eskiador":[45.296846,6.577145],"Intersport Haut des Balcons":[45.300035,6.5789764],
+ "Caron Ski Shop":[45.29808,6.58145],"Sport 2000 Eskiador":[45.296846,6.577145],"Intersport Haut des Balcons":[45.300035,6.5789764],
  "Skiset Goitschel 1":[45.297416,6.584968],"Skiset Goitschel 2":[45.298313,6.5823544],"Skiset Snowberry":[45.2970579,6.5841696],
  "Ski Cool":[45.2958892,6.5792294],"ESF Val Thorens":[45.295345,6.581789],
  "Le Grange":[45.2968414,6.5771344],"Tango":[45.2981775,6.5844698],"Favela":[45.297299,6.5848624],"Steakhouse Club 72":[45.2971047,6.5853075],"Jackie":[45.2970354,6.583854],
