@@ -436,6 +436,7 @@ body.locked{overflow:hidden}
 .bk-q button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;font:700 18px/1 var(--he);color:var(--ink);cursor:pointer}
 .bk-q output{min-width:22px;text-align:center;font:700 15px var(--he)}
 .bk-menu li .bk-n{flex:1;min-width:0}
+.bk-img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
 .bk-menu li .bk-n small{display:block;color:var(--muted);font-size:13px}
 .bk-sum{display:flex;justify-content:space-between;font:600 16px var(--he);color:var(--ink);padding:14px 2px 4px}
 .hero-actions .btn-bake{background:#fff;color:var(--ink)}
@@ -1252,7 +1253,7 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
   const F = { n:"entry.1108175542", e:"entry.410129915", h:"entry.1119891019", r:"entry.487438845", t:"entry.1203676598" };
   const BK_HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (לה מניור)","אחר"];
   // menu for guests who have not ordered yet: [name, price]
-  const BK_MENU = [["באגט מסורתי 250 ג׳","2.10 €"],["פלוט מסורתי 500 ג׳","3.20 €"],["קרואסון","1.90 €"],["קרואסון שוקולד","2.00 €"],["לחמניית צימוקים","2.30 €"],["קרואסון שקדים","2.50 €"],["באגט דגנים","2.70 €"],["לחם תירס","4.20 €"],["לחם מלא","4.50 €"],["לחם כפרי 400 ג׳","4.50 €"],["לחם שיפון","4.80 €"],["לחם נורדי","5.10 €"],["לחם אגוזים 400 ג׳","5.60 €"],["לחם כוסמין","5.90 €"],["לחם ספורט","6.20 €"],["מיץ תפוזים 1 ל׳","9.50 €"]];
+  const BK_MENU = [["באגט מסורתי 250 ג׳","2.10 €"],["פלוט מסורתי 500 ג׳","3.20 €"],["קרואסון","1.90 €"],["קרואסון שוקולד","2.00 €"],["לחמניית צימוקים","2.30 €"],["קרואסון שקדים","2.50 €"],["לחם ספורט","6.20 €"],["לחם שיפון","4.80 €"],["לחם אגוזים 400 ג׳","5.60 €"],["לחם מלא","4.50 €"],["לחם תירס","4.20 €"],["באגט דגנים","2.70 €"],["לחם נורדי","5.10 €"],["לחם כוסמין","5.90 €"],["לחם כפרי 400 ג׳","4.50 €"],["מיץ תפוזים 1 ל׳","9.50 €"]]; // photo i = bakery/<i+1>.jpg
   // the order text goes into the form's "הזמנה" question (fill in its entry id once it exists)
   const ORDER = "";
   const form = document.getElementById("bk-form"), sel = form.elements.h, qty = BK_MENU.map(() => 0);
@@ -1262,7 +1263,7 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
   const total = () => qty.reduce((t, q, i) => t + q * price(i), 0);
   BK_MENU.forEach(([n, p], i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span class="bk-n"><span></span><small></small></span><span class="bk-q"><button type="button" data-d="1" aria-label="עוד אחד">+</button><output>0</output><button type="button" data-d="-1" aria-label="אחד פחות">−</button></span>`;
+    li.innerHTML = `<img class="bk-img" src="bakery/${String(i+1).padStart(2,"0")}.jpg" alt="" width="56" height="56" loading="lazy"><span class="bk-n"><span></span><small></small></span><span class="bk-q"><button type="button" data-d="1" aria-label="עוד אחד">+</button><output>0</output><button type="button" data-d="-1" aria-label="אחד פחות">−</button></span>`;
     li.querySelector(".bk-n span").textContent = n; li.querySelector("small").textContent = p;
     li.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
       qty[i] = Math.max(0, qty[i] + +b.dataset.d); li.querySelector("output").textContent = qty[i]; sum.textContent = eur(total());
