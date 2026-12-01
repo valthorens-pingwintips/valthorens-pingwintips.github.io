@@ -431,6 +431,19 @@ body.locked{overflow:hidden}
 .bk-menu li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font:500 15.5px var(--he)}
 .bk-menu li b{font-weight:700;white-space:nowrap}
 .bk-note{font-size:14.5px;color:var(--muted)}
+.bk-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--line);margin-top:8px}
+.bk-bar span{font:700 17px var(--he);color:var(--ink)}
+.bk-bar .btn{flex:1;max-width:260px}
+.bk-back{align-self:flex-start;border:0;background:none;font:600 15px var(--he);color:var(--tq-ink);cursor:pointer;padding:4px 0}
+.bk-step2{display:flex;flex-direction:column;gap:12px}
+.bk-step2[hidden]{display:none}
+.bk-cash{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;background:var(--go);color:#fff;border-radius:var(--r-m);padding:18px 14px}
+.bk-cash b{font:800 22px var(--he)}
+.bk-cash span{font:600 16px var(--he);opacity:.95}
+.bk-h{font:700 17px var(--he);color:var(--ink);margin:6px 0 0}
+.bk-sumlist{list-style:none;margin:0;padding:0}
+.bk-sumlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font:500 15px var(--he)}
+.bk-sumlist li.t{font-weight:800;border-bottom:0}
 .bk-menu li{align-items:center}
 .bk-q{display:inline-flex;align-items:center;gap:4px;flex:none}
 .bk-q button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;font:700 18px/1 var(--he);color:var(--ink);cursor:pointer}
@@ -568,8 +581,15 @@ body.locked{overflow:hidden}
     <div class="bk-sw" role="group" aria-label="סוג הזמנה"><button type="button" data-bk="room" aria-pressed="true">כבר הזמנתי</button><button type="button" data-bk="menu" aria-pressed="false">עוד לא הזמנתי</button></div>
     <div data-bkp="menu" hidden>
       <ul class="bk-menu" id="bk-menu"></ul>
-      <p class="bk-sum" id="bk-sum">סה״כ לתשלום: <b>0.00 €</b></p>
-      <p class="bk-note">מזמינים עד 18:00, וההזמנה מגיעה לדלת ב-08:00 למחרת. התשלום לצוות פינגווין, במזומן בלבד.</p>
+      <p class="bk-note">מזמינים עד 18:00, וההזמנה מגיעה לדלת ב-08:00 למחרת.</p>
+      <div class="bk-bar"><span id="bk-bar-sum">0.00 €</span><button class="btn btn-go" type="button" id="bk-next">המשך בהזמנה</button></div>
+    </div>
+    <div class="bk-step2" id="bk-step2" hidden>
+      <button class="bk-back" type="button" id="bk-back">→ חזרה לתפריט</button>
+      <div class="bk-cash"><b>💶 התשלום במזומן בלבד</b><span>משלמים לנציג פינגווין שלכם</span></div>
+      <h3 class="bk-h">ההזמנה שלכם</h3>
+      <ul class="bk-sumlist" id="bk-sumlist"></ul>
+      <h3 class="bk-h">פרטים למשלוח</h3>
     </div>
     <form class="bk-form" id="bk-form" novalidate>
       <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required></label>
@@ -1258,7 +1278,8 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
   const ORDER = "";
   const form = document.getElementById("bk-form"), sel = form.elements.h, qty = BK_MENU.map(() => 0);
   BK_HOTELS.forEach(h => sel.add(new Option(h, h)));
-  const menu = document.getElementById("bk-menu"), sum = document.getElementById("bk-sum").querySelector("b");
+  const menu = document.getElementById("bk-menu"), barSum = document.getElementById("bk-bar-sum");
+  const menuP = document.querySelector('[data-bkp="menu"]'), step2 = document.getElementById("bk-step2");
   const eur = n => n.toFixed(2) + " €", price = i => parseFloat(BK_MENU[i][1]);
   const total = () => qty.reduce((t, q, i) => t + q * price(i), 0);
   BK_MENU.forEach(([n, p], i) => {
@@ -1266,16 +1287,27 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     li.innerHTML = `<img class="bk-img" src="bakery/${String(i+1).padStart(2,"0")}.jpg" alt="" width="56" height="56" loading="lazy"><span class="bk-n"><span></span><small></small></span><span class="bk-q"><button type="button" data-d="1" aria-label="עוד אחד">+</button><output>0</output><button type="button" data-d="-1" aria-label="אחד פחות">−</button></span>`;
     li.querySelector(".bk-n span").textContent = n; li.querySelector("small").textContent = p;
     li.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-      qty[i] = Math.max(0, qty[i] + +b.dataset.d); li.querySelector("output").textContent = qty[i]; sum.textContent = eur(total());
+      qty[i] = Math.max(0, qty[i] + +b.dataset.d); li.querySelector("output").textContent = qty[i]; barSum.textContent = eur(total());
     }));
     menu.appendChild(li);
   });
   let mode = "room";
   document.querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => {
+    if (!document.getElementById("bk-done").hidden) return;
     mode = b.dataset.bk;
     document.querySelectorAll("[data-bk]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
     document.querySelectorAll("[data-bkp]").forEach(p => p.hidden = p.dataset.bkp !== mode);
+    step2.hidden = true; form.hidden = mode === "menu";
   }));
+  const top = () => { const sb = document.getElementById("sheet-body"); sb.scrollTop = 0; sb.parentElement.scrollTop = 0; };
+  document.getElementById("bk-next").addEventListener("click", () => {
+    if (!total()) { say("בחרו לפחות מוצר אחד."); return; }
+    const ul = document.getElementById("bk-sumlist"); ul.textContent = "";
+    qty.forEach((q, i) => { if (!q) return; const li = document.createElement("li"); li.innerHTML = "<span></span><b></b>"; li.firstChild.textContent = `${q} × ${BK_MENU[i][0]}`; li.lastChild.textContent = eur(q * price(i)); ul.appendChild(li); });
+    const t = document.createElement("li"); t.className = "t"; t.innerHTML = "<span>סה״כ לתשלום</span><b></b>"; t.lastChild.textContent = eur(total()); ul.appendChild(t);
+    menuP.hidden = true; step2.hidden = false; form.hidden = false; top();
+  });
+  document.getElementById("bk-back").addEventListener("click", () => { step2.hidden = true; form.hidden = true; menuP.hidden = false; top(); });
   form.addEventListener("submit", e => {
     e.preventDefault();
     if (mode === "menu" && !total()) { say("בחרו לפחות מוצר אחד."); return; }
@@ -1286,8 +1318,8 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     if (mode === "menu") body.append(ORDER, qty.map((q, i) => q ? `${q} × ${BK_MENU[i][0]}` : "").filter(Boolean).join("\n") + `\nסה״כ: ${eur(total())}`);
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     fetch(FORM, { method:"POST", mode:"no-cors", body })
-      .then(() => { form.hidden = true; document.querySelector('[data-bkp="menu"]').hidden = true; const d = document.getElementById("bk-done"); d.hidden = false;
-        d.textContent = mode === "menu" ? `תודה! ההזמנה התקבלה (${eur(total())}). התשלום לצוות במזומן.` : "תודה! קיבלנו את פרטי החדר."; })
+      .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; const d = document.getElementById("bk-done"); d.hidden = false;
+        d.textContent = mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר."; })
       .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
   });
 })();
