@@ -432,6 +432,8 @@ body.locked{overflow:hidden}
 .bk-menu li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font:500 15.5px var(--he)}
 .bk-menu li b{font-weight:700;white-space:nowrap}
 .bk-note{font-size:14.5px;color:var(--muted)}
+.bk-en{margin:0;font:500 14.5px var(--he);color:var(--ink-2);background:var(--snow);border-radius:var(--r-s);padding:10px 12px}
+.bk-form input::placeholder{color:var(--line-2)}
 .bk-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--line);margin-top:8px}
 .bk-bar span{font:700 17px var(--he);color:var(--ink)}
 .bk-bar .btn{flex:1;max-width:260px}
@@ -593,11 +595,12 @@ body.locked{overflow:hidden}
       <h3 class="bk-h">פרטים למשלוח</h3>
     </div>
     <form class="bk-form" id="bk-form" novalidate>
-      <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required></label>
-      <label><span>אימייל <i>*</i></span><input name="e" type="email" autocomplete="email" inputmode="email" required></label>
-      <label><span>מלון <i>*</i></span><select name="h" required><option value="">בחרו מלון</option></select></label>
-      <label><span>מספר חדר</span><input name="r" inputmode="numeric"></label>
-      <label><span>טלפון</span><input name="t" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <p class="bk-en">ממלאים <b>באנגלית בלבד</b></p>
+      <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required dir="ltr" lang="en" placeholder="Full name"></label>
+      <label><span>אימייל <i>*</i></span><input name="e" type="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@example.com"></label>
+      <label><span>מלון <i>*</i></span><select name="h" required dir="ltr"><option value="">Select hotel</option></select></label>
+      <label><span>מספר חדר</span><input name="r" dir="ltr" lang="en" placeholder="Room"></label>
+      <label><span>טלפון</span><input name="t" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+972..."></label>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="bk-done" hidden><p id="bk-done-t">תודה! קיבלנו.</p><button class="btn btn-line" type="button" id="bk-again">הזמנה נוספת</button></div>
@@ -1274,9 +1277,11 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
   const WEBAPP = "https://script.google.com/macros/s/AKfycbwoA4kl4XYLOMFmS2RMjdJBmccmFlbcDKPZbz0ifsrchIpiA4FEKKPd50bqHgbZh8hM/exec";
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScnqCQ0hDBNCwlhxDHZxJoiDorTEC4pYpAFGbz48AfP7LVavw/formResponse";
   const F = { n:"entry.1108175542", e:"entry.410129915", h:"entry.1119891019", r:"entry.487438845", t:"entry.1203676598" };
-  const BK_HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (לה מניור)","אחר"];
+  const BK_HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (Les Menuires)","Other"];
   // menu for guests who have not ordered yet: [name, price]
   const BK_MENU = [["באגט מסורתי 250 ג׳","2.10 €"],["פלוט מסורתי 500 ג׳","3.20 €"],["קרואסון","1.90 €"],["קרואסון שוקולד","2.00 €"],["לחמניית צימוקים","2.30 €"],["קרואסון שקדים","2.50 €"],["לחם ספורט","6.20 €"],["לחם שיפון","4.80 €"],["לחם אגוזים 400 ג׳","5.60 €"],["לחם מלא","4.50 €"],["לחם תירס","4.20 €"],["באגט דגנים","2.70 €"],["לחם נורדי","5.10 €"],["לחם כוסמין","5.90 €"],["לחם כפרי 400 ג׳","4.50 €"],["מיץ תפוזים 1 ל׳","9.50 €"]]; // photo i = bakery/<i+1>.jpg
+  // the order is stored in English so the PDF can go straight to the bakery (same order as BK_MENU)
+  const BK_EN = ["Traditional baguette 250g","Traditional flute 500g","Croissant","Croissant chocolate","Bread with raisins","Almond croissant","Sports bread","Rye bread","Walnut bread 400g","Wholemeal bread","Corn bread","Cereal baguette","Nordic bread","Spelt bread","Campagne 400g","Orange juice 1L"];
   const form = document.getElementById("bk-form"), sel = form.elements.h, qty = BK_MENU.map(() => 0);
   BK_HOTELS.forEach(h => sel.add(new Option(h, h)));
   const menu = document.getElementById("bk-menu"), barSum = document.getElementById("bk-bar-sum");
@@ -1321,8 +1326,10 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     if (mode === "menu" && !total()) { say("בחרו לפחות מוצר אחד."); return; }
     const bad = [...form.querySelectorAll("[required]")].find(x => !x.value.trim() || (x.type === "email" && !/^\S+@\S+\.\S+$/.test(x.value.trim())));
     if (bad) { bad.focus(); say(bad.type === "email" ? "בדקו את האימייל." : "חסר שדה חובה."); return; }
+    const heb = ["n","r","t"].map(k => form.elements[k]).find(x => /[\u0590-\u05FF]/.test(x.value));
+    if (heb) { heb.focus(); say("נא למלא באנגלית בלבד."); return; }
     const v = k => form.elements[k].value.trim();
-    const lines = qty.map((q, i) => q ? `${q} × ${BK_MENU[i][0]}` : "").filter(Boolean).join("\n");
+    const lines = qty.map((q, i) => q ? `${q} x ${BK_EN[i]}` : "").filter(Boolean).join("\n");
     const body = new URLSearchParams();
     if (WEBAPP) {
       Object.entries({ kind: mode === "menu" ? "order" : "room", n: v("n"), e: v("e"), h: v("h"), r: v("r"), t: v("t"),
