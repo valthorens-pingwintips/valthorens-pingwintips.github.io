@@ -426,7 +426,8 @@ body.locked{overflow:hidden}
 .bk-form input,.bk-form select{min-height:48px;border:1.5px solid var(--line-2);border-radius:var(--r-s);padding:0 14px;font:500 16px var(--he);color:var(--ink);background:#fff;width:100%}
 .bk-form input:focus,.bk-form select:focus{outline:none;border-color:var(--tq)}
 .bk-form .btn{width:100%;margin-top:4px}
-.bk-done{text-align:center;padding:18px 6px;font:600 16px var(--he);color:var(--ink)}
+.bk-done{text-align:center;padding:18px 6px;font:600 16px var(--he);color:var(--ink);display:grid;gap:14px;justify-items:center}
+.bk-done[hidden]{display:none}
 .bk-menu{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .bk-menu li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font:500 15.5px var(--he)}
 .bk-menu li b{font-weight:700;white-space:nowrap}
@@ -599,7 +600,7 @@ body.locked{overflow:hidden}
       <label><span>טלפון</span><input name="t" type="tel" autocomplete="tel" inputmode="tel"></label>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
-    <p class="bk-done" id="bk-done" hidden>תודה! קיבלנו.</p>
+    <div class="bk-done" id="bk-done" hidden><p id="bk-done-t">תודה! קיבלנו.</p><button class="btn btn-line" type="button" id="bk-again">הזמנה נוספת</button></div>
   </div>
 </div></section>
 
@@ -1292,8 +1293,14 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     menu.appendChild(li);
   });
   let mode = "room";
+  // after a send, clear everything so the next guest (or a second order) starts fresh
+  const reset = () => {
+    const d = document.getElementById("bk-done"); if (d.hidden) return;
+    d.hidden = true; form.reset(); form.querySelector("button[type=submit]").disabled = false;
+    qty.fill(0); menu.querySelectorAll("output").forEach(o => o.textContent = "0"); barSum.textContent = eur(0);
+  };
   document.querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => {
-    if (!document.getElementById("bk-done").hidden) return;
+    reset();
     mode = b.dataset.bk;
     document.querySelectorAll("[data-bk]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
     document.querySelectorAll("[data-bkp]").forEach(p => p.hidden = p.dataset.bkp !== mode);
@@ -1308,6 +1315,7 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     menuP.hidden = true; step2.hidden = false; form.hidden = false; top();
   });
   document.getElementById("bk-back").addEventListener("click", () => { step2.hidden = true; form.hidden = true; menuP.hidden = false; top(); });
+  document.getElementById("bk-again").addEventListener("click", () => document.querySelector(`[data-bk="${mode}"]`).click());
   form.addEventListener("submit", e => {
     e.preventDefault();
     if (mode === "menu" && !total()) { say("בחרו לפחות מוצר אחד."); return; }
@@ -1326,8 +1334,8 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     }
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     fetch(WEBAPP || FORM, { method:"POST", mode:"no-cors", body })
-      .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; const d = document.getElementById("bk-done"); d.hidden = false;
-        d.textContent = mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר."; })
+      .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; document.getElementById("bk-done").hidden = false;
+        document.getElementById("bk-done-t").textContent = mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר."; })
       .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
   });
 })();
