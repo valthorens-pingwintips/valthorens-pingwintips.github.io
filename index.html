@@ -1315,7 +1315,8 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     if (bad) { bad.focus(); say(bad.type === "email" ? "בדקו את האימייל." : "חסר שדה חובה."); return; }
     const body = new URLSearchParams();
     Object.entries(F).forEach(([k, id]) => body.append(id, form.elements[k].value.trim()));
-    if (mode === "menu") body.append(ORDER, qty.map((q, i) => q ? `${q} × ${BK_MENU[i][0]}` : "").filter(Boolean).join("\n") + `\nסה״כ: ${eur(total())}`);
+    // until the form has a "הזמנה" question, the order rides in the room field so nothing is lost
+    if (mode === "menu") (ORDER ? (t => body.append(ORDER, t)) : (t => body.set(F.r, (form.elements.r.value.trim() || "-") + "\nהזמנה:\n" + t)))(qty.map((q, i) => q ? `${q} × ${BK_MENU[i][0]}` : "").filter(Boolean).join("\n") + `\nסה״כ: ${eur(total())}`);
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     fetch(FORM, { method:"POST", mode:"no-cors", body })
       .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; const d = document.getElementById("bk-done"); d.hidden = false;
