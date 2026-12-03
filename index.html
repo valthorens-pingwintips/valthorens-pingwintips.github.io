@@ -203,6 +203,25 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile.wide.tile-tips{grid-column:span 1;aspect-ratio:4/5}.tile{padding:14px;border-radius:var(--r-m)}.tile.wide{aspect-ratio:16/9}.tile-w{font-size:clamp(17px,5vw,24px)}.tile-h{font-size:14px}}
 
+/* top picks: two big partner cards right after the hero (VT only) */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:440px;padding:28px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
+.feat-c::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:transform .6s ease}
+.feat-c:hover::before{transform:scale(1.04)}
+.feat-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,40,.25),rgba(20,24,40,.55) 40%,rgba(20,24,40,.92))}
+.feat-k{font-family:var(--wide);font-weight:800;font-size:clamp(15px,1.5vw,17px);color:var(--tq);direction:ltr;text-align:right}
+.feat-c h3{font-family:var(--wide);font-weight:800;font-size:clamp(34px,4.2vw,52px);line-height:1;direction:ltr;text-align:right}
+.feat-c .why{color:#fff;font-size:17px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.feat-c .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.feat-c .perk-chip{background:#fff;border-color:#fff}
+.feat-c .perk-chip:hover,.feat-c .perk-chip[aria-expanded="true"]{background:var(--go);border-color:var(--go);color:#fff}
+.feat-c .pass{background:#fff;border-radius:var(--r-m);padding:12px 16px}
+.feat-c .pass p{color:var(--ink);font-weight:500}
+.feat-c .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.feat-c .map-a{color:#fff}
+html[data-r="lm"] #top-picks{display:none}
+@media (max-width:900px){.feat{grid-template-columns:1fr;gap:12px}.feat-c{min-height:360px;padding:20px;border-radius:var(--r-m)}}
+
 /* place cards */
 .places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .place{background:var(--card);border-radius:var(--r-m);box-shadow:var(--lift);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -495,6 +514,11 @@ body.locked{overflow:hidden}
   <span class="scroll-cue" aria-hidden="true"></span>
 </div></section>
 
+<section class="sec" id="top-picks" data-bg="rent"><div class="wrap">
+  <div class="sec-h"><div><span class="sec-w">top picks</span><h2>הכי מומלץ</h2></div></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
 <section class="sec" id="pick" data-bg="gear"><div class="wrap">
   <div class="sec-h"><div><span class="sec-w">our picks</span><h2>מה מחפשים?</h2><p>בוחרים נושא, וההמלצות נפתחות.</p></div></div>
   <div class="tiles"><a class="tile" href="#rent" style="background-image:var(--im-rent)"><span class="tile-w">rentals</span><span class="tile-h">השכרת ציוד</span></a><a class="tile" href="#school" style="background-image:var(--im-school)"><span class="tile-w">ski school</span><span class="tile-h">בתי ספר לסקי</span></a><a class="tile" href="#food" style="background-image:var(--im-food)"><span class="tile-w">restaurants</span><span class="tile-h">מסעדות</span></a><a class="tile" href="#sweet" style="background-image:var(--im-coffee)"><span class="tile-w">coffee</span><span class="tile-h">קפה ומתוקים</span></a><a class="tile" href="#apres" style="background-image:var(--im-apres)"><span class="tile-w">après-ski</span><span class="tile-h">אפרה-סקי</span></a><a class="tile" href="#spa" style="background-image:var(--im-spa)"><span class="tile-w">spa</span><span class="tile-h">ספא ואטרקציות</span></a><a class="tile" href="#shop" style="background-image:var(--im-shop)"><span class="tile-w">bakery</span><span class="tile-h">מאפייה ושוק</span></a><a class="tile wide tile-tips" href="#tips" style="background-image:var(--im-gear)"><span class="tile-w">tips</span><span class="tile-h">טיפים מהצוות</span></a></div>
@@ -686,7 +710,7 @@ const PLACES = [
 {
 "cat": "school",
 "name": "Ski Cool",
-"why": "בית ספר משפחתי לסקי וסנובורד: שיעורים לילדים ולמבוגרים, פרטיים ואוף-פיסט. לשיעורי בוקר מגיעים 15 דקות לפני.",
+"why": "בית ספר משפחתי לסקי וסנובורד: הדרכות לילדים ולמבוגרים, פרטיות ואוף-פיסט. לשיעורי בוקר מגיעים 15 דקות לפני.",
 "map": "https://www.google.com/maps/place/Meeting+Point+-+Ski+Cool+Val+Thorens/@45.2958892,6.5792294,17z"
 },
 {
@@ -832,6 +856,19 @@ PLACES.forEach((p,i) => {
       ${p.cat === "spa" && p.free ? `<a class="map-a" href="${p.map}" target="_blank" rel="noopener">למידע נוסף ↗</a>` : `<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>`}
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
+});
+// top picks: the two partners we send everyone to, big on the main page
+[["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"]].forEach(([n,k,im]) => {
+  const i = PLACES.findIndex(p => p.name === n); if (i < 0) return; const p = PLACES[i];
+  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = `var(${im})`;
+  el.innerHTML = `
+    <span class="feat-k">${k}</span>
+    <div class="top"><h3>${p.name}</h3>
+      ${p.perk ? `<button class="perk-chip" type="button" aria-expanded="false" aria-controls="fpass-${i}">הטבה ${p.perk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ""}</div>
+    ${p.perk ? `<div class="pass" id="fpass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
+    <p class="why">${p.why}</p>
+    <div class="acts"><a class="btn btn-go" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a><a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a></div>`;
+  document.getElementById("feat").appendChild(el);
 });
 document.querySelectorAll("ul.places").forEach(ul => Object.keys(RESORTS).forEach(r => {
   if (ul.querySelector(`.place[data-r="${r}"]`)) return;
