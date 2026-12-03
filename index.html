@@ -457,6 +457,10 @@ body.locked{overflow:hidden}
 .bk-bar span{font:700 17px var(--he);color:var(--ink)}
 .bk-bar .btn{flex:1;max-width:260px}
 .bk-back{align-self:flex-start;border:0;background:none;font:600 15px var(--he);color:var(--tq-ink);cursor:pointer;padding:4px 0}
+.ls-f{display:grid;gap:6px;font:600 14px var(--he);color:var(--ink)}
+.ls-f i{font-style:normal;color:var(--go)}
+.bk-form select{appearance:auto}
+.feat-c .acts .btn-line{background:#fff;color:var(--ink);border-color:#fff}
 .bk-step2{display:flex;flex-direction:column;gap:12px}
 .bk-step2[hidden]{display:none}
 .bk-cash{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;background:var(--go);color:#fff;border-radius:var(--r-m);padding:18px 14px}
@@ -628,6 +632,23 @@ body.locked{overflow:hidden}
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="bk-done" hidden><p id="bk-done-t">תודה! קיבלנו.</p><button class="btn btn-line" type="button" id="bk-again">הזמנה נוספת</button></div>
+  </div>
+</div></section>
+
+<section class="sec cat" id="lessons" data-k="school"><div class="wrap">
+  <div class="sec-h"><div><span class="sec-w">ski cool</span><h2>הרשמה להדרכה</h2><p class="intro">משאירים פרטים, ואנחנו חוזרים אליכם עם הצעה מ-Ski Cool.</p></div></div>
+  <div class="bk">
+    <form class="bk-form" id="ls-form" novalidate>
+      <p class="bk-en">ממלאים <b>באנגלית בלבד</b>. משתתף אחד בכל טופס.</p>
+      <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required dir="ltr" lang="en" placeholder="Full name"></label>
+      <label><span>גיל <i>*</i></span><input name="a" type="number" inputmode="numeric" min="3" max="99" required dir="ltr" placeholder="Age"></label>
+      <label><span>אימייל <i>*</i></span><input name="e" type="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@example.com"></label>
+      <div class="ls-f"><span>על מה גולשים? <i>*</i></span><div class="bk-sw" role="group" aria-label="על מה גולשים?"><button type="button" data-ls="Ski" aria-pressed="false">סקי</button><button type="button" data-ls="Snowboard" aria-pressed="false">סנובורד</button></div></div>
+      <label><span>רמה להדרכה <i>*</i></span><select name="l" required><option value="">בחרו רמה</option><option value="First time">פעם ראשונה</option><option value="Beginner">מתחיל (גלשתי קצת)</option><option value="Intermediate">בינוני (מסלולים כחולים-אדומים)</option><option value="Advanced">מתקדם (אדומים-שחורים)</option><option value="Off-piste">אוף-פיסט</option></select></label>
+      <label><span>כמה ימי הדרכה? <i>*</i></span><select name="d" required><option value="">בחרו</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <button class="btn btn-go" type="submit">שליחה</button>
+    </form>
+    <div class="bk-done" id="ls-done" hidden><p>תודה! קיבלנו את הפרטים ונחזור אליכם במייל.</p><button class="btn btn-line" type="button" id="ls-again">הרשמה של משתתף נוסף</button></div>
   </div>
 </div></section>
 
@@ -852,7 +873,8 @@ PLACES.forEach((p,i) => {
     </div>
     <p class="why">${txt(p.why)}</p>
     <div class="acts">
-      ${p.cat === "spa" && p.free ? "" : `<a class="btn btn-go" href="${MENUS[p.name] || siteOf(p)}" target="_blank" rel="noopener">${MENUS[p.name] ? "לתפריט" : "לאתר העסק"} ↗</a>`}
+      ${p.name === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a>` : ""}
+      ${p.cat === "spa" && p.free ? "" : `<a class="btn ${p.name === "Ski Cool" ? "btn-line" : "btn-go"}" href="${MENUS[p.name] || siteOf(p)}" target="_blank" rel="noopener">${MENUS[p.name] ? "לתפריט" : "לאתר העסק"} ↗</a>`}
       ${p.cat === "spa" && p.free ? `<a class="map-a" href="${p.map}" target="_blank" rel="noopener">למידע נוסף ↗</a>` : `<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>`}
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
@@ -867,7 +889,7 @@ PLACES.forEach((p,i) => {
       ${p.perk ? `<button class="perk-chip" type="button" aria-expanded="false" aria-controls="fpass-${i}">הטבה ${p.perk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ""}</div>
     ${p.perk ? `<div class="pass" id="fpass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     <p class="why">${p.why}</p>
-    <div class="acts"><a class="btn btn-go" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a><a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a></div>`;
+    <div class="acts">${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a><a class="btn btn-line" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>` : `<a class="btn btn-go" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>`}<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a></div>`;
   document.getElementById("feat").appendChild(el);
 });
 document.querySelectorAll("ul.places").forEach(ul => Object.keys(RESORTS).forEach(r => {
@@ -1380,6 +1402,31 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     fetch(WEBAPP || FORM, { method:"POST", mode:"no-cors", body })
       .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; document.getElementById("bk-done").hidden = false;
         document.getElementById("bk-done-t").textContent = mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר."; })
+      .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
+  });
+})();
+// ---- Ski Cool lesson sign-up: same web app as the bakery, rows land in the tab "הדרכות" ----
+(() => {
+  const WEBAPP = "https://script.google.com/macros/s/AKfycbwoA4kl4XYLOMFmS2RMjdJBmccmFlbcDKPZbz0ifsrchIpiA4FEKKPd50bqHgbZh8hM/exec";
+  const form = document.getElementById("ls-form"), done = document.getElementById("ls-done"), sw = [...form.querySelectorAll("[data-ls]")];
+  let sport = "";
+  sw.forEach(b => b.addEventListener("click", () => { sport = b.dataset.ls; sw.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); }));
+  document.getElementById("ls-again").addEventListener("click", () => {
+    done.hidden = true; form.reset(); sport = ""; sw.forEach(x => x.setAttribute("aria-pressed", "false"));
+    form.querySelector("button[type=submit]").disabled = false; form.hidden = false;
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = k => form.elements[k].value.trim();
+    const bad = [...form.querySelectorAll("[required]")].find(x => !x.value.trim() || (x.type === "email" && !/^\S+@\S+\.\S+$/.test(x.value.trim())));
+    if (bad) { bad.focus(); say(bad.type === "email" ? "בדקו את האימייל." : "חסר שדה חובה."); return; }
+    if (/[\u0590-\u05FF]/.test(v("n"))) { form.elements.n.focus(); say("נא למלא באנגלית בלבד."); return; }
+    const age = +v("a"); if (!(age >= 3 && age <= 99)) { form.elements.a.focus(); say("בדקו את הגיל."); return; }
+    if (!sport) { say("בחרו סקי או סנובורד."); return; }
+    const body = new URLSearchParams({ kind: "lesson", n: v("n"), a: String(age), e: v("e"), s: sport, l: v("l"), d: v("d") });
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    fetch(WEBAPP, { method: "POST", mode: "no-cors", body })
+      .then(() => { form.hidden = true; done.hidden = false; })
       .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
   });
 })();
