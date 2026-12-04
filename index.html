@@ -207,6 +207,7 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:440px;padding:28px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
 .feat-c{cursor:pointer}
+.sheet .solo-off{display:none!important}
 .feat-c::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:transform .6s ease}
 .feat-c:hover::before{transform:scale(1.04)}
 .feat-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,40,.25),rgba(20,24,40,.55) 40%,rgba(20,24,40,.92))}
@@ -923,7 +924,7 @@ document.addEventListener("click", e => {
     <div class="acts">${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a><a class="btn btn-line" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>` : `<a class="btn btn-go" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>`}<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a></div>`;
   // tapping the photo (not a button) opens the prices (Caron) or the lesson sign-up (Ski Cool)
   el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", n === "Ski Cool" ? "הרשמה להדרכה" : "מחירים ופרטים");
-  const go = () => n === "Ski Cool" ? openSheet("lessons") : openSheet(p.cat, i);
+  const go = () => n === "Ski Cool" ? openSheet("lessons") : openSheet(p.cat, i, true);
   el.addEventListener("click", e => { if (!e.target.closest("a,button,.pass")) go(); });
   el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) go(); });
   document.getElementById("feat").appendChild(el);
@@ -1473,18 +1474,20 @@ const sheet = document.getElementById("sheet"), sheetBody = document.getElementB
 const CATS = [...store.querySelectorAll("section.cat")].map(sec => ({ id: sec.id, sec, img: sec.dataset.k || sec.id, list: !!sec.querySelector("ul.places"), w: sec.querySelector(".sec-w").textContent, h: sec.querySelector("h2").textContent, p: (sec.querySelector(".intro")||{}).textContent || "" }));
 let sheetMode = null, lastFocus = null;
 [{id:"all",h:"הכל"}, ...CATS].forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c.h; b.dataset.k = c.id; b.addEventListener("click", () => openSheet(c.id)); sheetChips.appendChild(b); });
-function openSheet(mode, focusI){
+function openSheet(mode, focusI, solo){
   if (mode !== "search" && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
   CATS.forEach(c => store.appendChild(c.sec));
   const one = CATS.find(c => c.id === mode);
   const list = one ? [one] : CATS.filter(c => c.list && !c.sec.hidden);
   list.forEach(c => sheetBody.appendChild(c.sec));
   sheet.classList.toggle("one", !!one);
+  // solo = one business only (from the big "הכי מומלץ" cards): hide the other places of that topic
+  sheetBody.querySelectorAll(".place,.place-none").forEach(li => li.classList.toggle("solo-off", !!solo && li.dataset.i !== String(focusI)));
   sheet.classList.toggle("side", mode === "tips");
   sheet.classList.toggle("drawer", mode === "map");
   document.getElementById("sheet-w").textContent = one ? one.w : mode === "search" ? "search" : "our picks";
-  document.getElementById("sheet-t").textContent = one ? one.h : mode === "search" ? `תוצאות עבור "${q.value.trim()}"` : "כל ההמלצות שלנו";
-  document.getElementById("sheet-p").textContent = one ? one.p : "";
+  document.getElementById("sheet-t").textContent = solo ? PLACES[focusI].name : one ? one.h : mode === "search" ? `תוצאות עבור "${q.value.trim()}"` : "כל ההמלצות שלנו";
+  document.getElementById("sheet-p").textContent = one && !solo ? one.p : "";
   sheetHead.style.backgroundImage = `var(--im-${one ? one.img : "hero"})`;
   document.getElementById("empty").hidden = list.length > 0;
   sheetChips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === mode ? "true" : "false"));
@@ -1495,7 +1498,7 @@ function openSheet(mode, focusI){
   if (sheet.hidden) { lastFocus = document.activeElement; sheet.hidden = false; document.body.classList.add("locked"); requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("on"))); setTimeout(() => sheet.querySelector(".sheet-x").focus({preventScroll:true}), 60); }
   sheetMode = mode;
   if (mode === "map" && OSM) setTimeout(() => OSM.refresh(), 80);
-  if (focusI != null) { const li = sheetBody.querySelector(`.place[data-i="${focusI}"]`); if (li) setTimeout(() => { li.scrollIntoView({block:"center", behavior:"smooth"}); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1800); }, 380); }
+  if (focusI != null && !solo) { const li = sheetBody.querySelector(`.place[data-i="${focusI}"]`); if (li) setTimeout(() => { li.scrollIntoView({block:"center", behavior:"smooth"}); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1800); }, 380); }
 }
 function closeSheet(){
   if (sheet.hidden) return;
