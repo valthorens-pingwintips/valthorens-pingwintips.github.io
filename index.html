@@ -959,7 +959,7 @@ document.addEventListener("click", e => {
 });
 // third top pick: the bakery (Bread in Bed) opens the order window
 (() => {
-  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = 'url("bakery/03.jpg")';
+  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
   el.innerHTML = `<span class="feat-k">bakery · מאפייה עד הדלת</span><div class="top"><h3>Bread in Bed</h3></div>
     <p class="why">לחם ומאפים טריים עד דלת החדר, כל בוקר. מזמינים עד 18:00.</p>
     <div class="acts"><a class="btn btn-go" href="#bakery">🥐 להזמנה</a></div>`;
