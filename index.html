@@ -450,6 +450,8 @@ body.locked{overflow:hidden}
 .bk-menu{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .bk-menu li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font:500 15.5px var(--he)}
 .bk-menu li b{font-weight:700;white-space:nowrap}
+.bk-info{display:grid;gap:6px;background:var(--snow);border-radius:var(--r-s);padding:12px 14px;margin:12px 0;font:500 14.5px var(--he);color:var(--ink-2)}
+.bk-info a{color:var(--go);font-weight:700;white-space:nowrap}
 .bk-note{font-size:14.5px;color:var(--muted)}
 .bk-en{margin:0;font:500 14.5px var(--he);color:var(--ink-2);background:var(--snow);border-radius:var(--r-s);padding:10px 12px}
 .bk-form input::placeholder{color:var(--line-2)}
@@ -610,9 +612,9 @@ body.locked{overflow:hidden}
   <div class="sec-h"><div><span class="sec-w">bakery</span><h2>הזמנת מאפייה</h2><p class="intro">Bread in Bed: לחם ומאפים טריים עד דלת החדר, כל בוקר.</p></div></div>
   <div class="bk">
     <div class="bk-sw" role="group" aria-label="סוג הזמנה"><button type="button" data-bk="room" aria-pressed="true">כבר הזמנתי</button><button type="button" data-bk="menu" aria-pressed="false">עוד לא הזמנתי</button></div>
+    <div class="bk-info"><p>🕕 מזמינים עד <b>18:00</b> בכל יום, והמאפים מגיעים לדלת בבוקר שלמחרת.</p><p>🛡️ יש אחריות על גניבת אוכל עד <b>09:00</b>. אם האוכל נגנב, התקשרו למספר <a href="tel:+33651494973" dir="ltr">+33 6 51 49 49 73</a> או לנציג פינגווין שלכם.</p></div>
     <div data-bkp="menu" hidden>
       <ul class="bk-menu" id="bk-menu"></ul>
-      <p class="bk-note">מזמינים עד 18:00, וההזמנה מגיעה לדלת ב-08:00 למחרת.</p>
       <div class="bk-bar"><span id="bk-bar-sum">0.00 €</span><button class="btn btn-go" type="button" id="bk-next">המשך בהזמנה</button></div>
     </div>
     <div class="bk-step2" id="bk-step2" hidden>
