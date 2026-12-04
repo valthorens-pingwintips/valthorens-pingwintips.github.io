@@ -225,6 +225,13 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c .map-a{color:#fff}
 .feat-c .acts .btn{min-height:40px;font-size:14.5px;padding:0 16px}
 .feat-k{font-size:13px!important}
+.feat-c .acts.fa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:auto}
+.feat-c .fa > *{justify-self:stretch;justify-content:center;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis}
+.feat-c .fa .btn{min-height:50px;font-size:17px;font-weight:800}
+.feat-c .fa .fa-side{padding:0 4px}
+@media (max-width:480px){.feat-c .acts.fa{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px}.feat-c .fa .fa-side{font-size:13px;padding:0 4px}.feat-c .fa .btn{font-size:16px}}
+.feat-c .fa-side{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font:700 13.5px var(--he);text-decoration:none;white-space:nowrap;background:rgba(20,24,40,.25)}
+.feat-c .fa-side:hover{background:#fff;color:var(--ink)}
 html[data-r="lm"] #top-picks{display:none}
 @media (max-width:900px){.feat{grid-template-columns:1fr;gap:10px}.feat-c{min-height:190px;padding:16px;gap:8px;border-radius:var(--r-m)}.feat-c .why{display:none}.feat-c .acts{padding-top:0;border-top:0}.feat-c .acts .btn{flex:none}}
 
@@ -949,11 +956,15 @@ document.addEventListener("click", e => {
       ${p.perk ? `<button class="perk-chip" type="button" aria-expanded="false" aria-controls="fpass-${i}">הטבה ${p.perk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ""}</div>
     ${p.perk ? `<div class="pass" id="fpass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     <p class="why">${p.why}</p>
-    <div class="acts">${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a><a class="btn btn-line" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>` : `<a class="btn btn-go" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>`}<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a></div>`;
+    <div class="acts fa">
+      <a class="fa-side" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>
+      ${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה</a>` : `<button class="btn btn-go fa-prices" type="button">מחירון</button>`}
+      <a class="fa-side nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>
+    </div>`;
   // tapping the photo (not a button) opens the prices (Caron) or the lesson sign-up (Ski Cool)
   el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", n === "Ski Cool" ? "הרשמה להדרכה" : "מחירים ופרטים");
   const go = () => n === "Ski Cool" ? openSheet("lessons") : openSheet(p.cat, i, true);
-  el.addEventListener("click", e => { if (!e.target.closest("a,button,.pass")) go(); });
+  el.addEventListener("click", e => { if (e.target.closest(".fa-prices") || !e.target.closest("a,button,.pass")) go(); });
   el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) go(); });
   document.getElementById("feat").appendChild(el);
 });
@@ -962,7 +973,7 @@ document.addEventListener("click", e => {
   const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
   el.innerHTML = `<span class="feat-k">bakery · מאפייה עד הדלת</span><div class="top"><h3>Bread in Bed</h3></div>
     <p class="why">לחם ומאפים טריים עד דלת החדר, כל בוקר. מזמינים עד 18:00.</p>
-    <div class="acts"><a class="btn btn-go" href="#bakery">🥐 להזמנה</a></div>`;
+    <div class="acts fa"><a class="fa-side" href="https://breadinbed.fr/" target="_blank" rel="noopener">לאתר העסק ↗</a><a class="btn btn-go" href="#bakery">הזמנה</a><span></span></div>`;
   el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", "הזמנת מאפייה");
   el.addEventListener("click", e => { if (!e.target.closest("a,button")) openSheet("bakery"); });
   el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) openSheet("bakery"); });
