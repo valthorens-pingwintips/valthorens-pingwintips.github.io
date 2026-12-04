@@ -208,6 +208,8 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:440px;padding:28px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
 .feat-c{cursor:pointer}
 .sheet .solo-off{display:none!important}
+.sheet.solo .places{grid-template-columns:1fr}
+.sheet.solo .why{max-width:none}
 .feat-c::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:transform .6s ease}
 .feat-c:hover::before{transform:scale(1.04)}
 .feat-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,40,.25),rgba(20,24,40,.55) 40%,rgba(20,24,40,.92))}
@@ -236,7 +238,9 @@ html[data-r="lm"] #top-picks{display:none}
 .pr-after em{font-style:normal;font:700 12.5px var(--he);color:#fff;background:var(--go);border-radius:999px;padding:2px 8px;margin-left:4px}
 .pr[data-off="1"] .pr-full{display:none}
 .pr[data-off="1"] .pr-after{display:inline}
-.pr-btn{min-height:42px;font-size:15px}
+.pr-btn{min-height:46px;font-size:16px;font-weight:800}
+.pr .pr-btn{background:var(--tq);border-color:var(--tq);color:var(--navy);box-shadow:0 8px 20px -10px rgba(76,205,214,.9)}
+.pr .pr-btn:hover{filter:brightness(1.06)}
 .pr-btn[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
 .pr-extra{margin:0;padding:0 18px 0 0;font:600 14.5px var(--he);color:var(--go)}
 /* place cards */
@@ -1500,6 +1504,7 @@ function openSheet(mode, focusI, solo){
   const list = one ? [one] : CATS.filter(c => c.list && !c.sec.hidden);
   list.forEach(c => sheetBody.appendChild(c.sec));
   sheet.classList.toggle("one", !!one);
+  sheet.classList.toggle("solo", !!solo);
   // solo = one business only (from the big "הכי מומלץ" cards): hide the other places of that topic
   sheetBody.querySelectorAll(".place,.place-none").forEach(li => li.classList.toggle("solo-off", !!solo && li.dataset.i !== String(focusI)));
   sheet.classList.toggle("side", mode === "tips");
