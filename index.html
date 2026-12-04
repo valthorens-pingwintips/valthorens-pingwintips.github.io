@@ -626,9 +626,9 @@ body.locked{overflow:hidden}
 <section class="sec cat" id="bakery" data-k="sweet"><div class="wrap">
   <div class="sec-h"><div><span class="sec-w">bakery</span><h2>הזמנת מאפייה</h2><p class="intro">Bread in Bed: לחם ומאפים טריים עד דלת החדר, כל בוקר.</p></div></div>
   <div class="bk">
-    <div class="bk-sw" role="group" aria-label="סוג הזמנה"><button type="button" data-bk="room" aria-pressed="true">כבר הזמנתי</button><button type="button" data-bk="menu" aria-pressed="false">עוד לא הזמנתי</button></div>
+    <div class="bk-sw" role="group" aria-label="סוג הזמנה"><button type="button" data-bk="menu" aria-pressed="true">הזמנה מהתפריט</button><button type="button" data-bk="room" aria-pressed="false">כבר הזמנתי</button></div>
     <div class="bk-info"><p>🕕 מזמינים עד <b>18:00</b> בכל יום, והמאפים מגיעים לדלת בבוקר שלמחרת.</p><p>🛡️ יש אחריות על גניבת אוכל עד <b>09:00</b>. אם האוכל נגנב, התקשרו למספר <a href="tel:+33651494973" dir="ltr">+33 6 51 49 49 73</a> או לנציג פינגווין שלכם.</p></div>
-    <div data-bkp="menu" hidden>
+    <div data-bkp="menu">
       <ul class="bk-menu" id="bk-menu"></ul>
       <div class="bk-bar"><span id="bk-bar-sum">0.00 €</span><button class="btn btn-go" type="button" id="bk-next">המשך בהזמנה</button></div>
     </div>
@@ -639,7 +639,7 @@ body.locked{overflow:hidden}
       <ul class="bk-sumlist" id="bk-sumlist"></ul>
       <h3 class="bk-h">פרטים למשלוח</h3>
     </div>
-    <form class="bk-form" id="bk-form" novalidate>
+    <form class="bk-form" id="bk-form" novalidate hidden>
       <p class="bk-en">ממלאים <b>באנגלית בלבד</b></p>
       <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required dir="ltr" lang="en" placeholder="Full name"></label>
       <label><span>אימייל <i>*</i></span><input name="e" type="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@example.com"></label>
@@ -1368,25 +1368,26 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
   const F = { n:"entry.1108175542", e:"entry.410129915", h:"entry.1119891019", r:"entry.487438845", t:"entry.1203676598" };
   const BK_HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (Les Menuires)","Other"];
   // menu for guests who have not ordered yet: [name, price]
-  const BK_MENU = [["באגט מסורתי 250 ג׳","2.10 €"],["פלוט מסורתי 500 ג׳","3.20 €"],["קרואסון","1.90 €"],["קרואסון שוקולד","2.00 €"],["לחמניית צימוקים","2.30 €"],["קרואסון שקדים","2.50 €"],["לחם ספורט","6.20 €"],["לחם שיפון","4.80 €"],["לחם אגוזים 400 ג׳","5.60 €"],["לחם מלא","4.50 €"],["לחם תירס","4.20 €"],["באגט דגנים","2.70 €"],["לחם נורדי","5.10 €"],["לחם כוסמין","5.90 €"],["לחם כפרי 400 ג׳","4.50 €"],["מיץ תפוזים 1 ל׳","9.50 €"]]; // photo i = bakery/<i+1>.jpg
+  // menu = breadinbed.fr/commander (checked 4.12.26): [Hebrew name, price, photo number in bakery/]
+  const BK_MENU = [["באגט מסורתי 250 ג׳","1.99 €",1],["באגט דגנים","2.80 €",12],["קרואסון","2.00 €",3],["קרואסון שוקולד (שוקולטין)","2.30 €",4],["מאפה צימוקים","2.90 €",5],["לחם כפרי 400 ג׳","4.70 €",15],["לחם נורדי","6.90 €",13]];
   // the order is stored in English so the PDF can go straight to the bakery (same order as BK_MENU)
-  const BK_EN = ["Traditional baguette 250g","Traditional flute 500g","Croissant","Croissant chocolate","Bread with raisins","Almond croissant","Sports bread","Rye bread","Walnut bread 400g","Wholemeal bread","Corn bread","Cereal baguette","Nordic bread","Spelt bread","Campagne 400g","Orange juice 1L"];
+  const BK_EN = ["Baguette tradition 250g","Baguette Céréales","Croissant","Chocolatine","Pain aux raisins","Pain de campagne 400g","Pain Nordique"];
   const form = document.getElementById("bk-form"), sel = form.elements.h, qty = BK_MENU.map(() => 0);
   BK_HOTELS.forEach(h => sel.add(new Option(h, h)));
   const menu = document.getElementById("bk-menu"), barSum = document.getElementById("bk-bar-sum");
   const menuP = document.querySelector('[data-bkp="menu"]'), step2 = document.getElementById("bk-step2");
   const eur = n => n.toFixed(2) + " €", price = i => parseFloat(BK_MENU[i][1]);
   const total = () => qty.reduce((t, q, i) => t + q * price(i), 0);
-  BK_MENU.forEach(([n, p], i) => {
+  BK_MENU.forEach(([n, p, ph], i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<img class="bk-img" src="bakery/${String(i+1).padStart(2,"0")}.jpg" alt="" width="56" height="56" loading="lazy"><span class="bk-n"><span></span><small></small></span><span class="bk-q"><button type="button" data-d="1" aria-label="עוד אחד">+</button><output>0</output><button type="button" data-d="-1" aria-label="אחד פחות">−</button></span>`;
+    li.innerHTML = `<img class="bk-img" src="bakery/${String(ph).padStart(2,"0")}.jpg" alt="" width="56" height="56" loading="lazy"><span class="bk-n"><span></span><small></small></span><span class="bk-q"><button type="button" data-d="1" aria-label="עוד אחד">+</button><output>0</output><button type="button" data-d="-1" aria-label="אחד פחות">−</button></span>`;
     li.querySelector(".bk-n span").textContent = n; li.querySelector("small").textContent = p;
     li.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
       qty[i] = Math.max(0, qty[i] + +b.dataset.d); li.querySelector("output").textContent = qty[i]; barSum.textContent = eur(total());
     }));
     menu.appendChild(li);
   });
-  let mode = "room";
+  let mode = "menu";
   // after a send, clear everything so the next guest (or a second order) starts fresh
   const reset = () => {
     const d = document.getElementById("bk-done"); if (d.hidden) return;
