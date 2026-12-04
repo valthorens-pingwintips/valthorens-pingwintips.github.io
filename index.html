@@ -225,10 +225,12 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c .map-a{color:#fff}
 .feat-c .acts .btn{min-height:40px;font-size:14.5px;padding:0 16px}
 .feat-k{font-size:13px!important}
-.feat-c .acts.fa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px;margin-top:auto}
+.feat-c .acts.fa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:auto}
 .feat-c .fa > *{justify-self:stretch;justify-content:center;min-width:0;padding:0 8px;overflow:hidden;text-overflow:ellipsis}
-.feat-c .fa .btn{min-height:40px;font-size:14.5px}
-.feat-c .fa-side{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font:700 14px var(--he);text-decoration:none;white-space:nowrap;background:rgba(20,24,40,.25)}
+.feat-c .fa .btn{min-height:50px;font-size:17px;font-weight:800}
+.feat-c .fa .fa-side{padding:0 4px}
+@media (max-width:480px){.feat-c .acts.fa{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px}.feat-c .fa .fa-side{font-size:13px;padding:0 4px}.feat-c .fa .btn{font-size:16px}}
+.feat-c .fa-side{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font:700 13.5px var(--he);text-decoration:none;white-space:nowrap;background:rgba(20,24,40,.25)}
 .feat-c .fa-side:hover{background:#fff;color:var(--ink)}
 html[data-r="lm"] #top-picks{display:none}
 @media (max-width:900px){.feat{grid-template-columns:1fr;gap:10px}.feat-c{min-height:190px;padding:16px;gap:8px;border-radius:var(--r-m)}.feat-c .why{display:none}.feat-c .acts{padding-top:0;border-top:0}.feat-c .acts .btn{flex:none}}
