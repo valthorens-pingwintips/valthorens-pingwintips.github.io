@@ -206,6 +206,7 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 /* top picks: two big partner cards right after the hero (VT only) */
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:440px;padding:28px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
+.feat-c{cursor:pointer}
 .feat-c::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:transform .6s ease}
 .feat-c:hover::before{transform:scale(1.04)}
 .feat-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,40,.25),rgba(20,24,40,.55) 40%,rgba(20,24,40,.92))}
@@ -920,6 +921,11 @@ document.addEventListener("click", e => {
     ${p.perk ? `<div class="pass" id="fpass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     <p class="why">${p.why}</p>
     <div class="acts">${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a><a class="btn btn-line" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>` : `<a class="btn btn-go" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>`}<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a></div>`;
+  // tapping the photo (not a button) opens the prices (Caron) or the lesson sign-up (Ski Cool)
+  el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", n === "Ski Cool" ? "הרשמה להדרכה" : "מחירים ופרטים");
+  const go = () => n === "Ski Cool" ? openSheet("lessons") : openSheet(p.cat, i);
+  el.addEventListener("click", e => { if (!e.target.closest("a,button,.pass")) go(); });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) go(); });
   document.getElementById("feat").appendChild(el);
 });
 document.querySelectorAll("ul.places").forEach(ul => Object.keys(RESORTS).forEach(r => {
