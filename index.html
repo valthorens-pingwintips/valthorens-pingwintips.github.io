@@ -222,6 +222,21 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 html[data-r="lm"] #top-picks{display:none}
 @media (max-width:900px){.feat{grid-template-columns:1fr;gap:12px}.feat-c{min-height:360px;padding:20px;border-radius:var(--r-m)}}
 
+/* price list on a place card: full price first, the button shows the Pingwin price */
+.pr{display:grid;gap:10px;background:var(--snow);border-radius:var(--r-s);padding:12px 14px}
+.pr-list{list-style:none;margin:0;padding:0}
+.pr-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font:500 15px var(--he);color:var(--ink)}
+.pr-list li:last-child{border-bottom:0}
+.pr-v{white-space:nowrap;direction:ltr}
+.pr-v b{font-weight:800}
+.pr-after{display:none}
+.pr-after s{color:var(--muted);font-weight:500}
+.pr-after em{font-style:normal;font:700 12.5px var(--he);color:#fff;background:var(--go);border-radius:999px;padding:2px 8px;margin-left:4px}
+.pr[data-off="1"] .pr-full{display:none}
+.pr[data-off="1"] .pr-after{display:inline}
+.pr-btn{min-height:42px;font-size:15px}
+.pr-btn[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
+.pr-extra{margin:0;padding:0 18px 0 0;font:600 14.5px var(--he);color:var(--go)}
 /* place cards */
 .places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .place{background:var(--card);border-radius:var(--r-m);box-shadow:var(--lift);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -697,8 +712,10 @@ const PLACES = [
 "name": "Caron Ski Shop",
 "why": "השכרת סקי, סנובורד וקסדות, ציוד בסיסי ופרימיום. במרכז המסחרי Caron.",
 "map": "https://www.google.com/maps/search/?api=1&query=Caron+Ski+Shop+Val+Thorens",
-"perk": "30%",
-"perkText": "30% הנחה על השכרת ציוד, בסיסי ופרימיום. אומרים בקופה שהגעתם עם פינגווין."
+"perk": "עד 40%",
+"perkText": "עד 40% הנחה על השכרת ציוד וקסדות, ו-15% הנחה על קניית ציוד בכל החנות. אומרים בקופה שהגעתם עם פינגווין.",
+"prices": [["ציוד בסיסי (סקי או סנובורד), לשבוע",179,110],["ציוד פרימיום (סקי או סנובורד), לשבוע",209,130],["השכרת קסדה",25,15]],
+"extra": ["15% הנחה על קניית ציוד בכל החנות", "החזר מס (Tax Free) על הקנייה, למימוש בשדה התעופה"]
 },
 {
 "cat": "rent",
@@ -874,12 +891,23 @@ PLACES.forEach((p,i) => {
       <div class="pass" id="pass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     </div>
     <p class="why">${txt(p.why)}</p>
+    ${p.prices ? `<div class="pr" data-off="0">
+      <ul class="pr-list">${p.prices.map(([n,f,a]) => `<li><span>${n}</span><span class="pr-v"><b class="pr-full">${f} €</b><span class="pr-after"><s>${f} €</s> <b>${a} €</b> <em>-${Math.round((1 - a/f) * 100)}%</em></span></span></li>`).join("")}</ul>
+      <button class="btn btn-line pr-btn" type="button" aria-pressed="false">מחיר אחרי הנחה</button>
+      ${p.extra ? `<ul class="pr-extra">${p.extra.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+    </div>` : ""}
     <div class="acts">
       ${p.name === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a>` : ""}
       ${p.cat === "spa" && p.free ? "" : `<a class="btn ${p.name === "Ski Cool" ? "btn-line" : "btn-go"}" href="${MENUS[p.name] || siteOf(p)}" target="_blank" rel="noopener">${MENUS[p.name] ? "לתפריט" : "לאתר העסק"} ↗</a>`}
       ${p.cat === "spa" && p.free ? `<a class="map-a" href="${p.map}" target="_blank" rel="noopener">למידע נוסף ↗</a>` : `<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>`}
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
+});
+// price list: one tap switches between full price and the Pingwin price
+document.addEventListener("click", e => {
+  const b = e.target.closest(".pr-btn"); if (!b) return;
+  const pr = b.closest(".pr"), on = pr.dataset.off !== "1";
+  pr.dataset.off = on ? "1" : "0"; b.setAttribute("aria-pressed", on); b.textContent = on ? "מחיר מלא" : "מחיר אחרי הנחה";
 });
 // top picks: the two partners we send everyone to, big on the main page
 [["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"]].forEach(([n,k,im]) => {
