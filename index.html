@@ -373,6 +373,14 @@ html[data-r="lm"] #top-picks{display:none}
 .legend li[data-c]:focus-visible{outline:2px solid #2F6FEB;border-radius:4px}
 
 /* resort switch + places per resort */
+/* weekly schedule for guests, top of the hero (VT weeks; hidden on Les Menuires) */
+.wk{margin:18px auto 4px;max-width:640px;padding:14px 16px;border-radius:var(--r-m);background:rgba(20,24,40,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}
+.wk-h{margin:0 0 10px;font:800 16px var(--he);color:var(--tq);text-align:center}
+.wk-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wk-l li{display:grid;gap:2px;justify-items:center;text-align:center;padding:10px 6px;border-radius:var(--r-s);background:rgba(255,255,255,.12);color:#fff}
+.wk-l b{font:800 15px var(--he)}
+.wk-l span{font:500 14.5px var(--he);color:var(--on-dark)}
+html[data-r="lm"] .wk{display:none}
 .rs-sw{display:inline-flex;margin:14px 0 4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28)}
 .rs-sw button{all:unset;cursor:pointer;padding:8px 18px;border-radius:999px;color:#fff;font:700 15px var(--he);transition:background .2s,color .2s}
 .rs-sw button[aria-pressed="true"]{background:#fff;color:var(--navy)}
@@ -521,6 +529,14 @@ body.locked{overflow:hidden}
 <main id="top">
 <section class="hero" data-bg="hero"><div class="wrap">
   <p class="hero-k"><span data-rs="alt">2,300 מ׳</span> · שלושת העמקים</p>
+  <div class="wk" aria-label="מה מחכה לנו השבוע">
+    <p class="wk-h">מה מחכה לנו השבוע</p>
+    <ul class="wk-l">
+      <li><b>ראשון 10:30</b><span>גלישת היכרות</span></li>
+      <li><b>שני 18:00</b><span>באולינג</span></li>
+      <li><b>חמישי 15:00</b><span>פולידוס</span></li>
+    </ul>
+  </div>
   <div class="rs-sw" role="group" aria-label="באיזה אתר אתם?"><button type="button" data-r="vt">ואל טורנס</button><button type="button" data-r="lm">לה מניור</button></div>
   <h1 class="hero-title"><span>ההמלצות החמות</span> של צוות פינגווין <span data-rs="in">בוואל טורנס</span></h1>
   <p class="lede">המקומות שאנחנו, צוות פינגווין, הולכים אליהם כל העונה.</p>
