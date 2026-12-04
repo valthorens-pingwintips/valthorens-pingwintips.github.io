@@ -204,8 +204,8 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .tile.wide.tile-tips{grid-column:span 1;aspect-ratio:4/5}.tile{padding:14px;border-radius:var(--r-m)}.tile.wide{aspect-ratio:16/9}.tile-w{font-size:clamp(17px,5vw,24px)}.tile-h{font-size:14px}}
 
 /* top picks: two big partner cards right after the hero (VT only) */
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:440px;padding:28px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:300px;padding:20px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
 .feat-c{cursor:pointer}
 .sheet .solo-off{display:none!important}
 .sheet.solo .places{grid-template-columns:1fr}
@@ -214,8 +214,8 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c:hover::before{transform:scale(1.04)}
 .feat-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,40,.25),rgba(20,24,40,.55) 40%,rgba(20,24,40,.92))}
 .feat-k{font-family:var(--wide);font-weight:800;font-size:clamp(15px,1.5vw,17px);color:var(--tq);direction:ltr;text-align:right}
-.feat-c h3{font-family:var(--wide);font-weight:800;font-size:clamp(34px,4.2vw,52px);line-height:1;direction:ltr;text-align:right}
-.feat-c .why{color:#fff;font-size:17px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.feat-c h3{font-family:var(--wide);font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1;direction:ltr;text-align:right}
+.feat-c .why{color:#fff;font-size:15px;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .feat-c .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .feat-c .perk-chip{background:#fff;border-color:#fff}
 .feat-c .perk-chip:hover,.feat-c .perk-chip[aria-expanded="true"]{background:var(--go);border-color:var(--go);color:#fff}
@@ -223,8 +223,10 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c .pass p{color:var(--ink);font-weight:500}
 .feat-c .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .feat-c .map-a{color:#fff}
+.feat-c .acts .btn{min-height:40px;font-size:14.5px;padding:0 16px}
+.feat-k{font-size:13px!important}
 html[data-r="lm"] #top-picks{display:none}
-@media (max-width:900px){.feat{grid-template-columns:1fr;gap:12px}.feat-c{min-height:360px;padding:20px;border-radius:var(--r-m)}}
+@media (max-width:900px){.feat{grid-template-columns:1fr;gap:10px}.feat-c{min-height:190px;padding:16px;gap:8px;border-radius:var(--r-m)}.feat-c .why{display:none}.feat-c .acts{padding-top:0;border-top:0}.feat-c .acts .btn{flex:none}}
 
 /* price list on a place card: full price first, the button shows the Pingwin price */
 .pr{display:grid;gap:10px;background:var(--snow);border-radius:var(--r-s);padding:12px 14px}
@@ -385,6 +387,8 @@ html[data-r="lm"] #top-picks{display:none}
 .wk-l li{display:grid;gap:3px;justify-items:center;text-align:center;padding:4px 8px}
 .wk-l li+li{border-inline-start:1px solid rgba(255,255,255,.2)}
 .wk-l b{font:700 14px var(--he);color:var(--tq);letter-spacing:.02em}
+.wk-c{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);text-align:center;font:500 15px var(--he);color:var(--on-dark)}
+.wk-c b{color:#fff;font-weight:800}
 .wk-l span{font:800 clamp(17px,2.2vw,21px)/1.2 var(--he);color:#fff}
 @media (max-width:480px){.wk{padding:14px 10px 16px}.wk-l li{padding:2px 4px}.wk-l b{font-size:13px}}
 html[data-r="lm"] .wk{display:none}
@@ -543,11 +547,12 @@ body.locked{overflow:hidden}
       <li><b>שני 18:00</b><span>באולינג</span></li>
       <li><b>חמישי 15:00</b><span>פולידוס</span></li>
     </ul>
+    <p class="wk-c">🕎 <b>כל ערב הדלקת נרות</b> · שבת נר ראשון · שישי נר אחרון</p>
   </div>
   <div class="rs-sw" role="group" aria-label="באיזה אתר אתם?"><button type="button" data-r="vt">ואל טורנס</button><button type="button" data-r="lm">לה מניור</button></div>
   <h1 class="hero-title"><span>ההמלצות החמות</span> של צוות פינגווין <span data-rs="in">בוואל טורנס</span></h1>
   <p class="lede">המקומות שאנחנו, צוות פינגווין, הולכים אליהם כל העונה.</p>
-  <form class="find" role="search" id="find-form">
+  <form class="find" role="search" id="find-form" hidden>
     <label for="q" class="sr" hidden>מה מחפשים?</label>
     <div class="find-row">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
@@ -952,6 +957,17 @@ document.addEventListener("click", e => {
   el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) go(); });
   document.getElementById("feat").appendChild(el);
 });
+// third top pick: the bakery (Bread in Bed) opens the order window
+(() => {
+  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
+  el.innerHTML = `<span class="feat-k">bakery · מאפייה עד הדלת</span><div class="top"><h3>Bread in Bed</h3></div>
+    <p class="why">לחם ומאפים טריים עד דלת החדר, כל בוקר. מזמינים עד 18:00.</p>
+    <div class="acts"><a class="btn btn-go" href="#bakery">🥐 להזמנה</a></div>`;
+  el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", "הזמנת מאפייה");
+  el.addEventListener("click", e => { if (!e.target.closest("a,button")) openSheet("bakery"); });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) openSheet("bakery"); });
+  document.getElementById("feat").appendChild(el);
+})();
 document.querySelectorAll("ul.places").forEach(ul => Object.keys(RESORTS).forEach(r => {
   if (ul.querySelector(`.place[data-r="${r}"]`)) return;
   const li = document.createElement("li"); li.className = "place-none"; li.dataset.r = r;
