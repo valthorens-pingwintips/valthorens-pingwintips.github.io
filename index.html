@@ -233,6 +233,8 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c .fa-side{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font:700 13.5px var(--he);text-decoration:none;white-space:nowrap;background:rgba(20,24,40,.25)}
 .feat-c .fa-side:hover{background:#fff;color:var(--ink)}
 html[data-r="lm"] #top-picks{display:none}
+/* phone order (Ben 5.12): bakery, Ski Cool, Caron */
+@media (max-width:900px){.feat-c[data-f="bake"]{order:-2}.feat-c[data-f="cool"]{order:-1}}
 @media (max-width:900px){.feat{grid-template-columns:1fr;gap:10px}.feat-c{min-height:190px;padding:16px;gap:8px;border-radius:var(--r-m)}.feat-c .why{display:none}.feat-c .acts{padding-top:0;border-top:0}.feat-c .acts .btn{flex:none}}
 
 /* price list on a place card: full price first, the button shows the Pingwin price */
@@ -575,7 +577,7 @@ body.locked{overflow:hidden}
 </div></section>
 
 <section class="sec" id="top-picks" data-bg="rent"><div class="wrap">
-  <div class="sec-h"><div><span class="sec-w">top picks</span><h2>הכי מומלץ</h2></div></div>
+  <div class="sec-h"><div><span class="sec-w">last minute</span><h2>הזמנות ברגע האחרון</h2></div></div>
   <div class="feat" id="feat"></div>
 </div></section>
 
@@ -955,7 +957,7 @@ document.addEventListener("click", e => {
 // top picks: the two partners we send everyone to, big on the main page
 [["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"]].forEach(([n,k,im]) => {
   const i = PLACES.findIndex(p => p.name === n); if (i < 0) return; const p = PLACES[i];
-  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = `var(${im})`;
+  const el = document.createElement("article"); el.className = "feat-c"; el.dataset.f = n === "Ski Cool" ? "cool" : "caron"; el.style.backgroundImage = `var(${im})`;
   el.innerHTML = `
     <span class="feat-k">${k}</span>
     <div class="top"><h3>${p.name}</h3>
@@ -976,7 +978,7 @@ document.addEventListener("click", e => {
 });
 // third top pick: the bakery (Bread in Bed) opens the order window
 (() => {
-  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
+  const el = document.createElement("article"); el.className = "feat-c"; el.dataset.f = "bake"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
   el.innerHTML = `<span class="feat-k">bakery · מאפייה עד הדלת</span><div class="top"><h3>Bread in Bed</h3></div>
     <p class="why">לחם ומאפים טריים עד דלת החדר, כל בוקר. מזמינים עד 18:00.</p>
     <div class="acts fa"><a class="fa-side" href="https://breadinbed.fr/" target="_blank" rel="noopener">לאתר העסק ↗</a><a class="btn btn-go" href="#bakery">הזמנה</a><span></span></div>`;
