@@ -497,6 +497,7 @@ body.locked{overflow:hidden}
 .bk-info{display:grid;gap:6px;background:var(--snow);border-radius:var(--r-s);padding:12px 14px;margin:12px 0;font:500 14.5px var(--he);color:var(--ink-2)}
 .bk-info a{color:var(--go);font-weight:700;white-space:nowrap}
 .bk-note{font-size:14.5px;color:var(--muted)}
+.bk-late{background:#FBEFE3;color:#7A2E2E;border-radius:var(--r-s);padding:10px 12px;font:600 14.5px var(--he)}
 .bk-en{margin:0;font:500 14.5px var(--he);color:var(--ink-2);background:var(--snow);border-radius:var(--r-s);padding:10px 12px}
 .bk-form input::placeholder,.bk-form textarea::placeholder{color:var(--line-2)}
 .bk-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--line);margin-top:8px}
@@ -685,6 +686,7 @@ body.locked{overflow:hidden}
       <label><span>מספר חדר</span><input name="r" dir="ltr" lang="en" placeholder="Room"></label>
       <label><span>טלפון</span><input name="t" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+972..."></label>
       <label><span>הערות</span><textarea name="x" rows="3" maxlength="500" dir="ltr" lang="en" placeholder="Notes"></textarea></label>
+      <p class="bk-late" data-late hidden>⏰ עברה השעה 18:00, לכן ההזמנה תגיע מחרתיים בבוקר.</p>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="bk-done" hidden><p id="bk-done-t">תודה! קיבלנו.</p><button class="btn btn-line" type="button" id="bk-again">הזמנה נוספת</button></div>
@@ -695,7 +697,7 @@ body.locked{overflow:hidden}
   <div class="sec-h"><div><span class="sec-w">ski cool</span><h2>הרשמה להדרכה</h2><p class="intro">משאירים פרטים, ואנחנו חוזרים אליכם עם הצעה מ-Ski Cool.</p></div></div>
   <div class="bk">
     <form class="bk-form" id="ls-form" novalidate>
-      <p class="bk-en">ממלאים <b>באנגלית בלבד</b>. משתתף אחד בכל טופס.</p>
+      <p class="bk-en">🕕 נרשמים עד <b>18:00</b> בכל יום. ממלאים <b>באנגלית בלבד</b>, משתתף אחד בכל טופס.</p>
       <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required dir="ltr" lang="en" placeholder="Full name"></label>
       <label><span>גיל <i>*</i></span><input name="a" type="number" inputmode="numeric" min="3" max="99" required dir="ltr" placeholder="Age"></label>
       <label><span>אימייל <i>*</i></span><input name="e" type="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@example.com"></label>
@@ -703,6 +705,7 @@ body.locked{overflow:hidden}
       <label><span>רמה להדרכה <i>*</i></span><select name="l" required><option value="">בחרו רמה</option><option value="First time">פעם ראשונה</option><option value="Beginner">מתחיל (גלשתי קצת)</option><option value="Intermediate">בינוני (מסלולים כחולים-אדומים)</option><option value="Advanced">מתקדם (אדומים-שחורים)</option><option value="Off-piste">אוף-פיסט</option></select></label>
       <label><span>כמה ימי הדרכה? <i>*</i></span><select name="d" required><option value="">בחרו</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
       <label><span>הערות</span><textarea name="x" rows="3" maxlength="500" dir="ltr" lang="en" placeholder="Notes"></textarea></label>
+      <p class="bk-late" data-late hidden>⏰ עברה השעה 18:00, לכן נטפל בהרשמה מחר.</p>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="ls-done" hidden><p>תודה! קיבלנו את הפרטים ונחזור אליכם במייל.</p><button class="btn btn-line" type="button" id="ls-again">הרשמה של משתתף נוסף</button></div>
@@ -1420,6 +1423,9 @@ links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); t
 const toast = document.getElementById("toast");
 let tt;
 function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 3000); }
+// after 18:00 Paris time, the bakery and lesson forms say the request waits for the next day
+const lateNow = () => +new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).format(new Date()) >= 18;
+const markLate = () => { const l = lateNow(); document.querySelectorAll("[data-late]").forEach(p => p.hidden = !l); return l; };
 // ---- bakery order: room details go to the team's Google Form ----
 (() => {
   // orders go straight into the Sheet "הזמנות מאפייה 2027" through its Apps Script web app (empty = old Google Form)
@@ -1492,7 +1498,7 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     fetch(WEBAPP || FORM, { method:"POST", mode:"no-cors", body })
       .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; document.getElementById("bk-done").hidden = false;
-        document.getElementById("bk-done-t").textContent = mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר."; })
+        document.getElementById("bk-done-t").textContent = (mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר.") + (mode === "menu" && markLate() ? " ההזמנה תגיע מחרתיים בבוקר." : ""); })
       .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
   });
 })();
@@ -1528,6 +1534,7 @@ const CATS = [...store.querySelectorAll("section.cat")].map(sec => ({ id: sec.id
 let sheetMode = null, lastFocus = null;
 [{id:"all",h:"הכל"}, ...CATS].forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c.h; b.dataset.k = c.id; b.addEventListener("click", () => openSheet(c.id)); sheetChips.appendChild(b); });
 function openSheet(mode, focusI, solo){
+  markLate();
   if (mode !== "search" && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
   CATS.forEach(c => store.appendChild(c.sec));
   const one = CATS.find(c => c.id === mode);
