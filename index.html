@@ -253,6 +253,7 @@ html[data-r="lm"] #top-picks{display:none}
 .pr .pr-btn{background:var(--tq);border-color:var(--tq);color:var(--navy);box-shadow:0 8px 20px -10px rgba(76,205,214,.9)}
 .pr .pr-btn:hover{filter:brightness(1.06)}
 .pr-btn[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
+.pr-note{margin:0;background:var(--go);color:#fff;border-radius:var(--r-s);padding:12px 14px;font:800 16px/1.4 var(--he);text-align:center}
 .pr-extra{margin:0;padding:0 18px 0 0;font:600 14.5px var(--he);color:var(--go)}
 /* place cards */
 .places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
@@ -760,6 +761,7 @@ const PLACES = [
 "perk": "עד 40%",
 "perkText": "עד 40% הנחה על השכרת ציוד וקסדות, ו-15% הנחה על קניית ציוד בכל החנות. אומרים בקופה שהגעתם עם פינגווין.",
 "prices": [["ציוד בסיסי (סקי או סנובורד), לשבוע",179,110],["ציוד פרימיום (סקי או סנובורד), לשבוע",209,130],["השכרת קסדה",25,15]],
+"prNote": "ההנחה ניתנת רק אחרי שאומרים בקופה שהגעתם מצוות פינגווין.",
 "extra": ["15% הנחה על קניית ציוד בכל החנות", "החזר מס (Tax Free) על הקנייה, למימוש בשדה התעופה"]
 },
 {
@@ -937,6 +939,7 @@ PLACES.forEach((p,i) => {
     </div>
     <p class="why">${txt(p.why)}</p>
     ${p.prices ? `<div class="pr" data-off="1">
+      ${p.prNote ? `<p class="pr-note">${p.prNote}</p>` : ""}
       <ul class="pr-list">${p.prices.map(([n,f,a]) => `<li><span>${n}</span><span class="pr-v"><b class="pr-full">${f} €</b><span class="pr-after"><s>${f} €</s> <b>${a} €</b> <em>-${Math.round((1 - a/f) * 100)}%</em></span></span></li>`).join("")}</ul>
       ${p.extra ? `<ul class="pr-extra">${p.extra.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
     </div>` : ""}
