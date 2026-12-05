@@ -936,9 +936,8 @@ PLACES.forEach((p,i) => {
       <div class="pass" id="pass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     </div>
     <p class="why">${txt(p.why)}</p>
-    ${p.prices ? `<div class="pr" data-off="0">
+    ${p.prices ? `<div class="pr" data-off="1">
       <ul class="pr-list">${p.prices.map(([n,f,a]) => `<li><span>${n}</span><span class="pr-v"><b class="pr-full">${f} €</b><span class="pr-after"><s>${f} €</s> <b>${a} €</b> <em>-${Math.round((1 - a/f) * 100)}%</em></span></span></li>`).join("")}</ul>
-      <button class="btn btn-line pr-btn" type="button" aria-pressed="false">מחיר אחרי הנחה</button>
       ${p.extra ? `<ul class="pr-extra">${p.extra.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
     </div>` : ""}
     <div class="acts">
@@ -947,12 +946,6 @@ PLACES.forEach((p,i) => {
       ${p.cat === "spa" && p.free ? `<a class="map-a" href="${p.map}" target="_blank" rel="noopener">למידע נוסף ↗</a>` : `<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>`}
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
-});
-// price list: one tap switches between full price and the Pingwin price
-document.addEventListener("click", e => {
-  const b = e.target.closest(".pr-btn"); if (!b) return;
-  const pr = b.closest(".pr"), on = pr.dataset.off !== "1";
-  pr.dataset.off = on ? "1" : "0"; b.setAttribute("aria-pressed", on); b.textContent = on ? "מחיר מלא" : "מחיר אחרי הנחה";
 });
 // top picks: the two partners we send everyone to, big on the main page
 [["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"]].forEach(([n,k,im]) => {
