@@ -486,7 +486,8 @@ body.locked{overflow:hidden}
 .bk-form label{display:grid;gap:6px;font:600 14px var(--he);color:var(--ink)}
 .bk-form label i{font-style:normal;color:var(--go)}
 .bk-form input,.bk-form select{min-height:48px;border:1.5px solid var(--line-2);border-radius:var(--r-s);padding:0 14px;font:500 16px var(--he);color:var(--ink);background:#fff;width:100%}
-.bk-form input:focus,.bk-form select:focus{outline:none;border-color:var(--tq)}
+.bk-form input:focus,.bk-form select:focus,.bk-form textarea:focus{outline:none;border-color:var(--tq)}
+.bk-form textarea{border:1.5px solid var(--line-2);border-radius:var(--r-s);padding:12px 14px;font:500 16px var(--he);color:var(--ink);background:#fff;width:100%;resize:vertical;min-height:84px}
 .bk-form .btn{width:100%;margin-top:4px}
 .bk-done{text-align:center;padding:18px 6px;font:600 16px var(--he);color:var(--ink);display:grid;gap:14px;justify-items:center}
 .bk-done[hidden]{display:none}
@@ -497,7 +498,7 @@ body.locked{overflow:hidden}
 .bk-info a{color:var(--go);font-weight:700;white-space:nowrap}
 .bk-note{font-size:14.5px;color:var(--muted)}
 .bk-en{margin:0;font:500 14.5px var(--he);color:var(--ink-2);background:var(--snow);border-radius:var(--r-s);padding:10px 12px}
-.bk-form input::placeholder{color:var(--line-2)}
+.bk-form input::placeholder,.bk-form textarea::placeholder{color:var(--line-2)}
 .bk-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--line);margin-top:8px}
 .bk-bar span{font:700 17px var(--he);color:var(--ink)}
 .bk-bar .btn{flex:1;max-width:260px}
@@ -683,6 +684,7 @@ body.locked{overflow:hidden}
       <label><span>מלון <i>*</i></span><select name="h" required dir="ltr"><option value="">Select hotel</option></select></label>
       <label><span>מספר חדר</span><input name="r" dir="ltr" lang="en" placeholder="Room"></label>
       <label><span>טלפון</span><input name="t" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+972..."></label>
+      <label><span>הערות</span><textarea name="x" rows="3" maxlength="500" dir="ltr" lang="en" placeholder="Notes"></textarea></label>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="bk-done" hidden><p id="bk-done-t">תודה! קיבלנו.</p><button class="btn btn-line" type="button" id="bk-again">הזמנה נוספת</button></div>
@@ -700,6 +702,7 @@ body.locked{overflow:hidden}
       <div class="ls-f"><span>על מה גולשים? <i>*</i></span><div class="bk-sw" role="group" aria-label="על מה גולשים?"><button type="button" data-ls="Ski" aria-pressed="false">סקי</button><button type="button" data-ls="Snowboard" aria-pressed="false">סנובורד</button></div></div>
       <label><span>רמה להדרכה <i>*</i></span><select name="l" required><option value="">בחרו רמה</option><option value="First time">פעם ראשונה</option><option value="Beginner">מתחיל (גלשתי קצת)</option><option value="Intermediate">בינוני (מסלולים כחולים-אדומים)</option><option value="Advanced">מתקדם (אדומים-שחורים)</option><option value="Off-piste">אוף-פיסט</option></select></label>
       <label><span>כמה ימי הדרכה? <i>*</i></span><select name="d" required><option value="">בחרו</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label><span>הערות</span><textarea name="x" rows="3" maxlength="500" dir="ltr" lang="en" placeholder="Notes"></textarea></label>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="ls-done" hidden><p>תודה! קיבלנו את הפרטים ונחזור אליכם במייל.</p><button class="btn btn-line" type="button" id="ls-again">הרשמה של משתתף נוסף</button></div>
@@ -1473,13 +1476,13 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     if (mode === "menu" && !total()) { say("בחרו לפחות מוצר אחד."); return; }
     const bad = [...form.querySelectorAll("[required]")].find(x => !x.value.trim() || (x.type === "email" && !/^\S+@\S+\.\S+$/.test(x.value.trim())));
     if (bad) { bad.focus(); say(bad.type === "email" ? "בדקו את האימייל." : "חסר שדה חובה."); return; }
-    const heb = ["n","r","t"].map(k => form.elements[k]).find(x => /[\u0590-\u05FF]/.test(x.value));
+    const heb = ["n","r","t","x"].map(k => form.elements[k]).find(x => /[\u0590-\u05FF]/.test(x.value));
     if (heb) { heb.focus(); say("נא למלא באנגלית בלבד."); return; }
     const v = k => form.elements[k].value.trim();
     const lines = qty.map((q, i) => q ? `${q} x ${BK_EN[i]}` : "").filter(Boolean).join("\n");
     const body = new URLSearchParams();
     if (WEBAPP) {
-      Object.entries({ kind: mode === "menu" ? "order" : "room", n: v("n"), e: v("e"), h: v("h"), r: v("r"), t: v("t"),
+      Object.entries({ kind: mode === "menu" ? "order" : "room", n: v("n"), e: v("e"), h: v("h"), r: v("r"), t: v("t"), x: v("x"),
         order: mode === "menu" ? lines : "", total: mode === "menu" ? total().toFixed(2) : "" }).forEach(([k, x]) => body.append(k, x));
     } else {
       Object.entries(F).forEach(([k, id]) => body.append(id, v(k)));
@@ -1508,10 +1511,10 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     const v = k => form.elements[k].value.trim();
     const bad = [...form.querySelectorAll("[required]")].find(x => !x.value.trim() || (x.type === "email" && !/^\S+@\S+\.\S+$/.test(x.value.trim())));
     if (bad) { bad.focus(); say(bad.type === "email" ? "בדקו את האימייל." : "חסר שדה חובה."); return; }
-    if (/[\u0590-\u05FF]/.test(v("n"))) { form.elements.n.focus(); say("נא למלא באנגלית בלבד."); return; }
+    const heb = ["n","x"].find(k => /[\u0590-\u05FF]/.test(v(k))); if (heb) { form.elements[heb].focus(); say("נא למלא באנגלית בלבד."); return; }
     const age = +v("a"); if (!(age >= 3 && age <= 99)) { form.elements.a.focus(); say("בדקו את הגיל."); return; }
     if (!sport) { say("בחרו סקי או סנובורד."); return; }
-    const body = new URLSearchParams({ kind: "lesson", n: v("n"), a: String(age), e: v("e"), s: sport, l: v("l"), d: v("d") });
+    const body = new URLSearchParams({ kind: "lesson", n: v("n"), a: String(age), e: v("e"), s: sport, l: v("l"), d: v("d"), x: v("x") });
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     fetch(WEBAPP, { method: "POST", mode: "no-cors", body })
       .then(() => { form.hidden = true; done.hidden = false; })
