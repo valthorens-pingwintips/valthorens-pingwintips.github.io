@@ -555,7 +555,7 @@ body.locked{overflow:hidden}
       <li><b>שני 18:00</b><span>באולינג</span></li>
       <li><b>חמישי 15:00</b><span>פולידוס</span></li>
     </ul>
-    <p class="wk-c">🕎 <b>כל ערב הדלקת נרות</b> · שבת נר ראשון · שישי נר אחרון</p>
+    <p class="wk-c">🕎 <b>כל ערב הדלקת נרות</b> · שבת נר שני · שישי נר אחרון</p>
   </div>
   <div class="rs-sw" role="group" aria-label="באיזה אתר אתם?"><button type="button" data-r="vt">ואל טורנס</button><button type="button" data-r="lm">לה מניור</button></div>
   <h1 class="hero-title"><span>ההמלצות החמות</span> של צוות פינגווין <span data-rs="in">בוואל טורנס</span></h1>
@@ -734,7 +734,7 @@ body.locked{overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 // business website per place (verified pages; the rest fall back to a web search until we have the real site)
-const SITES = {"Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo", "Skiset Goitschel 1": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset"};
+const SITES = {"Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
 // restaurants: straight to the menu when we have one
 const MENUS = {"Tango":"https://www.langleyhotels.eu/globalassets/hotels/hotel-tango/tango-a-la-carte-menu_a3_24-25.pdf"};
 const siteOf = p => SITES[p.name] || "https://www.google.com/search?q=" + encodeURIComponent(p.name.replace(/\s*·.*$/,"") + " " + (p.r === "lm" ? "Les Menuires" : "Val Thorens"));
@@ -1565,7 +1565,7 @@ sheet.querySelector(".sheet-scrim").addEventListener("touchmove", e => e.prevent
 document.addEventListener("keydown", e => {
   if (sheet.hidden) return;
   if (e.key === "Escape") closeSheet();
-  if (e.key === "Tab") { const f = [...sheet.querySelectorAll("button,a[href],input")].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length-1];
+  if (e.key === "Tab") { const f = [...sheet.querySelectorAll("button,a[href],input,select,textarea")].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length-1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
 // every link to a topic (tiles, menu, hero button) opens the sheet instead of scrolling
@@ -1585,6 +1585,8 @@ const bgSpy = new IntersectionObserver(entries => entries.forEach(en => {
   bg.classList.toggle("at-hero", k === "hero");
 }), { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-bg]").forEach(s => bgSpy.observe(s));
+// a shared link like .../#bakery or .../#lessons opens that window right away
+{ const k = location.hash.slice(1); if (CATS.some(c => c.id === k)) openSheet(k); }
 // snowfall: three depths, soft flakes, gentle wind and sway
 (function(){
   const cv = document.getElementById("snow"), cx = cv.getContext("2d");
