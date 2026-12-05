@@ -233,6 +233,8 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .feat-c .fa-side{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);color:#fff;font:700 13.5px var(--he);text-decoration:none;white-space:nowrap;background:rgba(20,24,40,.25)}
 .feat-c .fa-side:hover{background:#fff;color:var(--ink)}
 html[data-r="lm"] #top-picks{display:none}
+/* phone order (Ben 5.12): bakery, Ski Cool, Caron */
+@media (max-width:900px){.feat-c[data-f="bake"]{order:-2}.feat-c[data-f="cool"]{order:-1}}
 @media (max-width:900px){.feat{grid-template-columns:1fr;gap:10px}.feat-c{min-height:190px;padding:16px;gap:8px;border-radius:var(--r-m)}.feat-c .why{display:none}.feat-c .acts{padding-top:0;border-top:0}.feat-c .acts .btn{flex:none}}
 
 /* price list on a place card: full price first, the button shows the Pingwin price */
@@ -497,6 +499,7 @@ body.locked{overflow:hidden}
 .bk-info{display:grid;gap:6px;background:var(--snow);border-radius:var(--r-s);padding:12px 14px;margin:12px 0;font:500 14.5px var(--he);color:var(--ink-2)}
 .bk-info a{color:var(--go);font-weight:700;white-space:nowrap}
 .bk-note{font-size:14.5px;color:var(--muted)}
+.bk-late{background:#FBEFE3;color:#7A2E2E;border-radius:var(--r-s);padding:10px 12px;font:600 14.5px var(--he)}
 .bk-en{margin:0;font:500 14.5px var(--he);color:var(--ink-2);background:var(--snow);border-radius:var(--r-s);padding:10px 12px}
 .bk-form input::placeholder,.bk-form textarea::placeholder{color:var(--line-2)}
 .bk-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);padding:12px 0 4px;border-top:1px solid var(--line);margin-top:8px}
@@ -555,7 +558,7 @@ body.locked{overflow:hidden}
       <li><b>שני 18:00</b><span>באולינג</span></li>
       <li><b>חמישי 15:00</b><span>פולידוס</span></li>
     </ul>
-    <p class="wk-c">🕎 <b>כל ערב הדלקת נרות</b> · שבת נר ראשון · שישי נר אחרון</p>
+    <p class="wk-c">🕎 <b>כל ערב הדלקת נרות</b> · שבת נר שני · שישי נר אחרון</p>
   </div>
   <div class="rs-sw" role="group" aria-label="באיזה אתר אתם?"><button type="button" data-r="vt">ואל טורנס</button><button type="button" data-r="lm">לה מניור</button></div>
   <h1 class="hero-title"><span>ההמלצות החמות</span> של צוות פינגווין <span data-rs="in">בוואל טורנס</span></h1>
@@ -574,7 +577,7 @@ body.locked{overflow:hidden}
 </div></section>
 
 <section class="sec" id="top-picks" data-bg="rent"><div class="wrap">
-  <div class="sec-h"><div><span class="sec-w">top picks</span><h2>הכי מומלץ</h2></div></div>
+  <div class="sec-h"><div><span class="sec-w">last minute</span><h2>הזמנות ברגע האחרון</h2></div></div>
   <div class="feat" id="feat"></div>
 </div></section>
 
@@ -685,6 +688,7 @@ body.locked{overflow:hidden}
       <label><span>מספר חדר</span><input name="r" dir="ltr" lang="en" placeholder="Room"></label>
       <label><span>טלפון</span><input name="t" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+972..."></label>
       <label><span>הערות</span><textarea name="x" rows="3" maxlength="500" dir="ltr" lang="en" placeholder="Notes"></textarea></label>
+      <p class="bk-late" data-late hidden>⏰ עברה השעה 18:00, לכן ההזמנה תגיע מחרתיים בבוקר.</p>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="bk-done" hidden><p id="bk-done-t">תודה! קיבלנו.</p><button class="btn btn-line" type="button" id="bk-again">הזמנה נוספת</button></div>
@@ -695,7 +699,7 @@ body.locked{overflow:hidden}
   <div class="sec-h"><div><span class="sec-w">ski cool</span><h2>הרשמה להדרכה</h2><p class="intro">משאירים פרטים, ואנחנו חוזרים אליכם עם הצעה מ-Ski Cool.</p></div></div>
   <div class="bk">
     <form class="bk-form" id="ls-form" novalidate>
-      <p class="bk-en">ממלאים <b>באנגלית בלבד</b>. משתתף אחד בכל טופס.</p>
+      <p class="bk-en">🕕 נרשמים עד <b>18:00</b> בכל יום. ממלאים <b>באנגלית בלבד</b>, משתתף אחד בכל טופס.</p>
       <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required dir="ltr" lang="en" placeholder="Full name"></label>
       <label><span>גיל <i>*</i></span><input name="a" type="number" inputmode="numeric" min="3" max="99" required dir="ltr" placeholder="Age"></label>
       <label><span>אימייל <i>*</i></span><input name="e" type="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@example.com"></label>
@@ -703,6 +707,7 @@ body.locked{overflow:hidden}
       <label><span>רמה להדרכה <i>*</i></span><select name="l" required><option value="">בחרו רמה</option><option value="First time">פעם ראשונה</option><option value="Beginner">מתחיל (גלשתי קצת)</option><option value="Intermediate">בינוני (מסלולים כחולים-אדומים)</option><option value="Advanced">מתקדם (אדומים-שחורים)</option><option value="Off-piste">אוף-פיסט</option></select></label>
       <label><span>כמה ימי הדרכה? <i>*</i></span><select name="d" required><option value="">בחרו</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
       <label><span>הערות</span><textarea name="x" rows="3" maxlength="500" dir="ltr" lang="en" placeholder="Notes"></textarea></label>
+      <p class="bk-late" data-late hidden>⏰ עברה השעה 18:00, לכן נטפל בהרשמה מחר.</p>
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="ls-done" hidden><p>תודה! קיבלנו את הפרטים ונחזור אליכם במייל.</p><button class="btn btn-line" type="button" id="ls-again">הרשמה של משתתף נוסף</button></div>
@@ -734,7 +739,7 @@ body.locked{overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 // business website per place (verified pages; the rest fall back to a web search until we have the real site)
-const SITES = {"Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo", "Skiset Goitschel 1": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset"};
+const SITES = {"Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
 // restaurants: straight to the menu when we have one
 const MENUS = {"Tango":"https://www.langleyhotels.eu/globalassets/hotels/hotel-tango/tango-a-la-carte-menu_a3_24-25.pdf"};
 const siteOf = p => SITES[p.name] || "https://www.google.com/search?q=" + encodeURIComponent(p.name.replace(/\s*·.*$/,"") + " " + (p.r === "lm" ? "Les Menuires" : "Val Thorens"));
@@ -931,9 +936,8 @@ PLACES.forEach((p,i) => {
       <div class="pass" id="pass-${i}" hidden><p>${p.perkText}</p></div>` : ""}
     </div>
     <p class="why">${txt(p.why)}</p>
-    ${p.prices ? `<div class="pr" data-off="0">
+    ${p.prices ? `<div class="pr" data-off="1">
       <ul class="pr-list">${p.prices.map(([n,f,a]) => `<li><span>${n}</span><span class="pr-v"><b class="pr-full">${f} €</b><span class="pr-after"><s>${f} €</s> <b>${a} €</b> <em>-${Math.round((1 - a/f) * 100)}%</em></span></span></li>`).join("")}</ul>
-      <button class="btn btn-line pr-btn" type="button" aria-pressed="false">מחיר אחרי הנחה</button>
       ${p.extra ? `<ul class="pr-extra">${p.extra.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
     </div>` : ""}
     <div class="acts">
@@ -943,16 +947,10 @@ PLACES.forEach((p,i) => {
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
 });
-// price list: one tap switches between full price and the Pingwin price
-document.addEventListener("click", e => {
-  const b = e.target.closest(".pr-btn"); if (!b) return;
-  const pr = b.closest(".pr"), on = pr.dataset.off !== "1";
-  pr.dataset.off = on ? "1" : "0"; b.setAttribute("aria-pressed", on); b.textContent = on ? "מחיר מלא" : "מחיר אחרי הנחה";
-});
 // top picks: the two partners we send everyone to, big on the main page
 [["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"]].forEach(([n,k,im]) => {
   const i = PLACES.findIndex(p => p.name === n); if (i < 0) return; const p = PLACES[i];
-  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = `var(${im})`;
+  const el = document.createElement("article"); el.className = "feat-c"; el.dataset.f = n === "Ski Cool" ? "cool" : "caron"; el.style.backgroundImage = `var(${im})`;
   el.innerHTML = `
     <span class="feat-k">${k}</span>
     <div class="top"><h3>${p.name}</h3>
@@ -973,7 +971,7 @@ document.addEventListener("click", e => {
 });
 // third top pick: the bakery (Bread in Bed) opens the order window
 (() => {
-  const el = document.createElement("article"); el.className = "feat-c"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
+  const el = document.createElement("article"); el.className = "feat-c"; el.dataset.f = "bake"; el.style.backgroundImage = "var(--im-shop)"; el.style.backgroundPosition = "center 70%";
   el.innerHTML = `<span class="feat-k">bakery · מאפייה עד הדלת</span><div class="top"><h3>Bread in Bed</h3></div>
     <p class="why">לחם ומאפים טריים עד דלת החדר, כל בוקר. מזמינים עד 18:00.</p>
     <div class="acts fa"><a class="fa-side" href="https://breadinbed.fr/" target="_blank" rel="noopener">לאתר העסק ↗</a><a class="btn btn-go" href="#bakery">הזמנה</a><span></span></div>`;
@@ -1420,13 +1418,16 @@ links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); t
 const toast = document.getElementById("toast");
 let tt;
 function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 3000); }
+// after 18:00 Paris time, the bakery and lesson forms say the request waits for the next day
+const lateNow = () => +new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).format(new Date()) >= 18;
+const markLate = () => { const l = lateNow(); document.querySelectorAll("[data-late]").forEach(p => p.hidden = !l); return l; };
 // ---- bakery order: room details go to the team's Google Form ----
 (() => {
   // orders go straight into the Sheet "הזמנות מאפייה 2027" through its Apps Script web app (empty = old Google Form)
   const WEBAPP = "https://script.google.com/macros/s/AKfycbwoA4kl4XYLOMFmS2RMjdJBmccmFlbcDKPZbz0ifsrchIpiA4FEKKPd50bqHgbZh8hM/exec";
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScnqCQ0hDBNCwlhxDHZxJoiDorTEC4pYpAFGbz48AfP7LVavw/formResponse";
   const F = { n:"entry.1108175542", e:"entry.410129915", h:"entry.1119891019", r:"entry.487438845", t:"entry.1203676598" };
-  const BK_HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (Les Menuires)","Other"];
+  const BK_HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir · Hotel","Hameau du Kashmir · Apartments","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (Les Menuires)","Other"];
   // menu for guests who have not ordered yet: [name, price]
   // menu = breadinbed.fr/commander (checked 4.12.26): [Hebrew name, price, photo number in bakery/]
   const BK_MENU = [["באגט מסורתי 250 ג׳","1.99 €",1],["באגט דגנים","2.80 €",12],["קרואסון","2.00 €",3],["קרואסון שוקולד (שוקולטין)","2.30 €",4],["מאפה צימוקים","2.90 €",5],["לחם כפרי 400 ג׳","4.70 €",15],["לחם נורדי","6.90 €",13]];
@@ -1492,7 +1493,7 @@ function say(msg){ toast.textContent = msg; toast.classList.add("on"); clearTime
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
     fetch(WEBAPP || FORM, { method:"POST", mode:"no-cors", body })
       .then(() => { form.hidden = true; menuP.hidden = true; step2.hidden = true; document.getElementById("bk-done").hidden = false;
-        document.getElementById("bk-done-t").textContent = mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר."; })
+        document.getElementById("bk-done-t").textContent = (mode === "menu" ? `תודה! ההזמנה התקבלה. לתשלום: ${eur(total())}, במזומן לנציג פינגווין שלכם.` : "תודה! קיבלנו את פרטי החדר.") + (mode === "menu" && markLate() ? " ההזמנה תגיע מחרתיים בבוקר." : ""); })
       .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
   });
 })();
@@ -1528,6 +1529,7 @@ const CATS = [...store.querySelectorAll("section.cat")].map(sec => ({ id: sec.id
 let sheetMode = null, lastFocus = null;
 [{id:"all",h:"הכל"}, ...CATS].forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c.h; b.dataset.k = c.id; b.addEventListener("click", () => openSheet(c.id)); sheetChips.appendChild(b); });
 function openSheet(mode, focusI, solo){
+  markLate();
   if (mode !== "search" && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
   CATS.forEach(c => store.appendChild(c.sec));
   const one = CATS.find(c => c.id === mode);
@@ -1565,7 +1567,7 @@ sheet.querySelector(".sheet-scrim").addEventListener("touchmove", e => e.prevent
 document.addEventListener("keydown", e => {
   if (sheet.hidden) return;
   if (e.key === "Escape") closeSheet();
-  if (e.key === "Tab") { const f = [...sheet.querySelectorAll("button,a[href],input")].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length-1];
+  if (e.key === "Tab") { const f = [...sheet.querySelectorAll("button,a[href],input,select,textarea")].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length-1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
 // every link to a topic (tiles, menu, hero button) opens the sheet instead of scrolling
@@ -1585,6 +1587,8 @@ const bgSpy = new IntersectionObserver(entries => entries.forEach(en => {
   bg.classList.toggle("at-hero", k === "hero");
 }), { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-bg]").forEach(s => bgSpy.observe(s));
+// a shared link like .../#bakery or .../#lessons opens that window right away
+{ const k = location.hash.slice(1); if (CATS.some(c => c.id === k)) openSheet(k); }
 // snowfall: three depths, soft flakes, gentle wind and sway
 (function(){
   const cv = document.getElementById("snow"), cx = cv.getContext("2d");
