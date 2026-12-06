@@ -740,7 +740,7 @@ body.locked{overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 // business website per place (verified pages; the rest fall back to a web search until we have the real site)
-const SITES = {"Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
+const SITES = {"Optic 2300": "https://www.valthorens.com/en/commerce-service/optic-2300/", "Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
 // restaurants: straight to the menu when we have one
 const MENUS = {"Tango":"https://www.langleyhotels.eu/globalassets/hotels/hotel-tango/tango-a-la-carte-menu_a3_24-25.pdf"};
 const siteOf = p => SITES[p.name] || "https://www.google.com/search?q=" + encodeURIComponent(p.name.replace(/\s*·.*$/,"") + " " + (p.r === "lm" ? "Les Menuires" : "Val Thorens"));
@@ -763,6 +763,14 @@ const PLACES = [
 "prices": [["ציוד בסיסי (סקי או סנובורד), לשבוע",179,110],["ציוד פרימיום (סקי או סנובורד), לשבוע",209,130],["השכרת קסדה",25,15]],
 "prNote": "ההנחה ניתנת רק אחרי שאומרים בקופה שהגעתם מצוות פינגווין.",
 "extra": ["15% הנחה על קניית ציוד בכל החנות", "החזר מס (Tax Free) על הקנייה, למימוש בשדה התעופה"]
+},
+{
+"cat": "rent",
+"name": "Optic 2300",
+"why": "משקפי שמש, מסכות סקי (גוגלס) ומשקפי ראייה. ברחוב Caron 66.",
+"map": "https://www.google.com/maps/search/?api=1&query=Optic+2300+66+Rue+de+Caron+Val+Thorens",
+"perk": "10%",
+"perkText": "10% הנחה על כל החנות. אומרים בקופה שהגעתם עם פינגווין."
 },
 {
 "cat": "rent",
@@ -1288,7 +1296,7 @@ function setResort(r, keepMe){
 document.querySelectorAll(".rs-sw button").forEach(b => b.addEventListener("click", () => { if (b.dataset.r !== R) setResort(b.dataset.r); }));
 setResort(R, true);
 // search filter
-const KEYS = {rent:"השכרה ציוד סקי סנובורד מגפיים קסדה", school:"שיעור שיעורים הדרכה מדריך ילדים", food:"אוכל ארוחת ערב", sweet:"קפה וופל מתוק מהיר", apres:"בר מסיבה ערב לילה מועדון", spa:"ספא בריכה סאונה שקיעה אטרקציה", shop:"לחם קרואסון באגט שוק גבינות"};
+const KEYS = {rent:"השכרה ציוד סקי סנובורד מגפיים קסדה משקפיים גוגלס", school:"שיעור שיעורים הדרכה מדריך ילדים", food:"אוכל ארוחת ערב", sweet:"קפה וופל מתוק מהיר", apres:"בר מסיבה ערב לילה מועדון", spa:"ספא בריכה סאונה שקיעה אטרקציה", shop:"לחם קרואסון באגט שוק גבינות"};
 const q = document.getElementById("q");
 const empty = document.getElementById("empty");
 document.getElementById("find-form").addEventListener("submit", e => { e.preventDefault(); q.dispatchEvent(new Event("input")); openSheet(q.value.trim() ? "search" : "all"); });
@@ -1310,7 +1318,7 @@ q.addEventListener("input", () => {
 
 // Hebrew spellings and keywords people may type for each place
 const ALIAS = {
-  "Sport 2000 Eskiador":"ספורט 2000 אסקיאדור", "Intersport Haut des Balcons":"אינטרספורט באלקון", "Skiset Goitschel 1":"סקיסט גויטשל", "Skiset Goitschel 2":"סקיסט גויטשל", "Skiset Snowberry":"סקיסט סנואוברי",
+  "Sport 2000 Eskiador":"ספורט 2000 אסקיאדור", "Optic 2300":"אופטיק משקפיים משקפי שמש גוגלס מסכת סקי", "Intersport Haut des Balcons":"אינטרספורט באלקון", "Skiset Goitschel 1":"סקיסט גויטשל", "Skiset Goitschel 2":"סקיסט גויטשל", "Skiset Snowberry":"סקיסט סנואוברי",
   "Ski Cool":"סקי קול שיעור", "ESF Val Thorens":"אי אס אף שיעור ילדים",
   "Le Grange":"לה גראנז' גרנז' צרפתי פונדו ראקלט", "Tango":"טנגו פיצה פיצות פסטה איטלקי", "Favela":"פאבלה מקסיקני טאקו בוריטו", "Steakhouse Club 72":"סטייקהאוס סטייק בשר המבורגר", "Jackie":"ג'קי סושי אסייתי",
   "The Shelter":"שלטר קפה", "Le Premio":"פרמיו קפה", "Winter Cafe":"וינטר קפה", "Sk'ewok":"סקיווק פנקייק קרפ", "Gaufres GEO":"גאופר וופל וופלים",
