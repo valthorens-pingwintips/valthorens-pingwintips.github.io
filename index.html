@@ -60,6 +60,17 @@ body.hdr-off .hdr{transform:translateY(-100%);box-shadow:none}
 .hdr-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--go);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .hdr-cta:hover{background:var(--go-hover)}
 .hdr-end{display:flex;align-items:center;gap:18px}
+.vch{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#2A3150,#1E2235 70%);color:#fff;text-align:center}
+.vch[hidden]{display:none}
+.vch-card{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,100%)}
+.vch .vch-logo{width:min(260px,70vw)}
+.vch-k{margin:10px 0 0;font:700 15px var(--he);color:#4CCDD6;letter-spacing:.02em}
+.vch h2{margin:0;font:800 clamp(30px,9vw,44px) var(--he)}
+.vch-off{margin:6px 0;padding:14px 28px;border-radius:999px;background:#4CCDD6;color:#1E2235;font:800 clamp(30px,10vw,48px) var(--he)}
+.vch-d{margin:0;font:600 15px var(--he);opacity:.85}
+.vch-n{margin:8px 0 0;font:500 15px var(--he);opacity:.75;max-width:30ch}
+.vch-x{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.vch-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .pw-logo{display:block;flex:none;width:118px;aspect-ratio:231/63;background:var(--pw-logo) center/contain no-repeat}
 .f-brand{display:flex;align-items:center;gap:16px}
 @media (max-width:900px){.pw-logo{width:96px}.hdr-end{gap:12px}}
@@ -192,7 +203,7 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 
 /* category tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tile.wide.tile-tips{grid-column:span 1;aspect-ratio:4/5}
+.tile.wide.tile-tips{grid-column:1/-1;aspect-ratio:auto;min-height:170px;background-position:center 60%}
 .tile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;aspect-ratio:4/5;padding:20px;border-radius:var(--r-l);overflow:hidden;text-decoration:none;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:transform .6s ease}
 .tile:hover::before{transform:scale(1.05)}
@@ -201,7 +212,7 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .tile-w{font-family:var(--wide);font-weight:800;font-size:clamp(20px,2.3vw,32px);line-height:1;direction:ltr;text-align:right}
 .tile-h{font-weight:700;font-size:15.5px;color:var(--on-dark)}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile.wide.tile-tips{grid-column:span 1;aspect-ratio:4/5}.tile{padding:14px;border-radius:var(--r-m)}.tile.wide{aspect-ratio:16/9}.tile-w{font-size:clamp(17px,5vw,24px)}.tile-h{font-size:14px}}
+.tile.wide.tile-tips{grid-column:1/-1;aspect-ratio:16/7;min-height:0}.tile{padding:14px;border-radius:var(--r-m)}.tile.wide{aspect-ratio:16/9}.tile-w{font-size:clamp(17px,5vw,24px)}.tile-h{font-size:14px}}
 
 /* top picks: two big partner cards right after the hero (VT only) */
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -547,7 +558,7 @@ body.locked{overflow:hidden}
     </a>
     <div class="hdr-end"><a class="hdr-cta" href="#map">מה קרוב אליי?</a><span class="pw-logo" role="img" aria-label="Pingwin, have fun"></span></div>
   </div></div>
-  <nav class="cats" aria-label="קטגוריות"><ul><li class="grp"><button type="button" aria-expanded="false" aria-haspopup="true">על ההר<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="drop"><a style="--i:1" href="#rent"><span class="d-img" style="background-image:var(--im-rent)"></span><span class="d-tx"><b>השכרת ציוד</b><small>ציוד סקי וסנובורד ליד המלון</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:2" href="#school"><span class="d-img" style="background-image:var(--im-school)"></span><span class="d-tx"><b>בתי ספר לסקי</b><small>שיעורים לילדים ולמבוגרים</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></li><li class="grp"><button type="button" aria-expanded="false" aria-haspopup="true">אוכל ושתייה<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="drop"><a style="--i:1" href="#food"><span class="d-img" style="background-image:var(--im-food)"></span><span class="d-tx"><b>מסעדות</b><small>צרפתי, איטלקי, סושי ובשרים</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:2" href="#sweet"><span class="d-img" style="background-image:var(--im-sweet)"></span><span class="d-tx"><b>קפה ומתוקים</b><small>קפה, וופלים ופנקייקים</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:3" href="#shop"><span class="d-img" style="background-image:var(--im-shop)"></span><span class="d-tx"><b>מאפייה ושוק</b><small>לחם טרי, גבינות ודבש</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></li><li class="grp"><button type="button" aria-expanded="false" aria-haspopup="true">אחרי הסקי<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="drop"><a style="--i:1" href="#apres"><span class="d-img" style="background-image:var(--im-apres)"></span><span class="d-tx"><b>אפרה-סקי</b><small>מוזיקה על ההר ועד הלילה</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:2" href="#spa"><span class="d-img" style="background-image:var(--im-spa)"></span><span class="d-tx"><b>ספא ואטרקציות</b><small>בריכה, ג׳קוזי ושקיעה</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></li><li><a href="#tips">טיפים</a></li><li><a href="#about">מי אנחנו</a></li></ul></nav>
+  <nav class="cats" aria-label="קטגוריות"><ul><li class="grp"><button type="button" aria-expanded="false" aria-haspopup="true">על ההר<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="drop"><a style="--i:1" href="#rent"><span class="d-img" style="background-image:var(--im-rent)"></span><span class="d-tx"><b>השכרת ציוד</b><small>ציוד סקי וסנובורד ליד המלון</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:2" href="#school"><span class="d-img" style="background-image:var(--im-school)"></span><span class="d-tx"><b>בתי ספר לסקי</b><small>שיעורים לילדים ולמבוגרים</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:3" href="#gear"><span class="d-img" style="background-image:var(--im-gear)"></span><span class="d-tx"><b>חנויות ציוד</b><small>משקפי שמש ומסכות סקי</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></li><li class="grp"><button type="button" aria-expanded="false" aria-haspopup="true">אוכל ושתייה<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="drop"><a style="--i:1" href="#food"><span class="d-img" style="background-image:var(--im-food)"></span><span class="d-tx"><b>מסעדות</b><small>צרפתי, איטלקי, סושי ובשרים</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:2" href="#sweet"><span class="d-img" style="background-image:var(--im-sweet)"></span><span class="d-tx"><b>קפה ומתוקים</b><small>קפה, וופלים ופנקייקים</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:3" href="#shop"><span class="d-img" style="background-image:var(--im-shop)"></span><span class="d-tx"><b>מאפייה ושוק</b><small>לחם טרי, גבינות ודבש</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></li><li class="grp"><button type="button" aria-expanded="false" aria-haspopup="true">אחרי הסקי<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="drop"><a style="--i:1" href="#apres"><span class="d-img" style="background-image:var(--im-apres)"></span><span class="d-tx"><b>אפרה-סקי</b><small>מוזיקה על ההר ועד הלילה</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a style="--i:2" href="#spa"><span class="d-img" style="background-image:var(--im-spa)"></span><span class="d-tx"><b>ספא ואטרקציות</b><small>בריכה, ג׳קוזי ושקיעה</small></span><svg class="d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></div></li><li><a href="#tips">טיפים</a></li><li><a href="#about">מי אנחנו</a></li></ul></nav>
 </header>
 <main id="top">
 <section class="hero" data-bg="hero"><div class="wrap">
@@ -584,7 +595,7 @@ body.locked{overflow:hidden}
 
 <section class="sec" id="pick" data-bg="gear"><div class="wrap">
   <div class="sec-h"><div><span class="sec-w">our picks</span><h2>מה מחפשים?</h2><p>בוחרים נושא, וההמלצות נפתחות.</p></div></div>
-  <div class="tiles"><a class="tile" href="#rent" style="background-image:var(--im-rent)"><span class="tile-w">rentals</span><span class="tile-h">השכרת ציוד</span></a><a class="tile" href="#school" style="background-image:var(--im-school)"><span class="tile-w">ski school</span><span class="tile-h">בתי ספר לסקי</span></a><a class="tile" href="#food" style="background-image:var(--im-food)"><span class="tile-w">restaurants</span><span class="tile-h">מסעדות</span></a><a class="tile" href="#sweet" style="background-image:var(--im-coffee)"><span class="tile-w">coffee</span><span class="tile-h">קפה ומתוקים</span></a><a class="tile" href="#apres" style="background-image:var(--im-apres)"><span class="tile-w">après-ski</span><span class="tile-h">אפרה-סקי</span></a><a class="tile" href="#spa" style="background-image:var(--im-spa)"><span class="tile-w">spa</span><span class="tile-h">ספא ואטרקציות</span></a><a class="tile" href="#shop" style="background-image:var(--im-shop)"><span class="tile-w">bakery</span><span class="tile-h">מאפייה ושוק</span></a><a class="tile wide tile-tips" href="#tips" style="background-image:var(--im-gear)"><span class="tile-w">tips</span><span class="tile-h">טיפים מהצוות</span></a></div>
+  <div class="tiles"><a class="tile" href="#rent" style="background-image:var(--im-rent)"><span class="tile-w">rentals</span><span class="tile-h">השכרת ציוד</span></a><a class="tile" href="#school" style="background-image:var(--im-school)"><span class="tile-w">ski school</span><span class="tile-h">בתי ספר לסקי</span></a><a class="tile" href="#food" style="background-image:var(--im-food)"><span class="tile-w">restaurants</span><span class="tile-h">מסעדות</span></a><a class="tile" href="#sweet" style="background-image:var(--im-coffee)"><span class="tile-w">coffee</span><span class="tile-h">קפה ומתוקים</span></a><a class="tile" href="#apres" style="background-image:var(--im-apres)"><span class="tile-w">après-ski</span><span class="tile-h">אפרה-סקי</span></a><a class="tile" href="#spa" style="background-image:var(--im-spa)"><span class="tile-w">spa</span><span class="tile-h">ספא ואטרקציות</span></a><a class="tile" href="#shop" style="background-image:var(--im-shop)"><span class="tile-w">bakery</span><span class="tile-h">מאפייה ושוק</span></a><a class="tile" href="#gear" style="background-image:var(--im-gear)"><span class="tile-w">gear shops</span><span class="tile-h">חנויות ציוד</span></a><a class="tile wide tile-tips" href="#tips" style="background-image:var(--im-map)"><span class="tile-w">tips</span><span class="tile-h">טיפים מהצוות</span></a></div>
 </div></section>
 
 <section class="sec about-sec" id="about" data-bg="about"><div class="wrap"><div class="sec-h"><div><span class="sec-w">who we are</span><h2>מי אנחנו</h2><p class="intro">הצוות שמאחורי ההמלצות.</p></div></div><div class="about">
@@ -661,6 +672,10 @@ body.locked{overflow:hidden}
   <div class="sec-h"><div><span class="sec-w">spa</span><h2>ספא ואטרקציות</h2><p class="intro">מה עושים בשעות שבין השלג לארוחת הערב.</p></div></div>
   <ul class="places" data-cat="spa"></ul>
 </div></section>
+<section class="sec cat" id="gear" data-bg="gear"><div class="wrap">
+  <div class="sec-h"><div><span class="sec-w">gear shops</span><h2>חנויות ציוד</h2><p class="intro">משקפי שמש, מסכות סקי וכל מה שחסר לכם לשלג.</p></div></div>
+  <ul class="places" data-cat="gear"></ul>
+</div></section>
 <section class="sec cat" id="shop" data-bg="shop"><div class="wrap">
   <div class="sec-h"><div><span class="sec-w">bakery</span><h2>מאפייה ושוק</h2><p class="intro">קרואסון לפני הרכבל הראשון, וגבינות מהשוק לערב בדירה.</p></div></div>
   <ul class="places" data-cat="shop"></ul>
@@ -717,6 +732,17 @@ body.locked{overflow:hidden}
 
 
 </div>
+<div class="vch" id="vch" role="dialog" aria-modal="true" aria-labelledby="vch-shop" hidden>
+  <button class="vch-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="vch-card">
+    <span class="pw-logo vch-logo" role="img" aria-label="Pingwin, have fun"></span>
+    <p class="vch-k">לקוחות צוות פינגווין ואל טורנס</p>
+    <h2 id="vch-shop"></h2>
+    <p class="vch-off"></p>
+    <p class="vch-d" id="vch-d"></p>
+    <p class="vch-n">מראים את המסך הזה למוכר בקופה, לפני התשלום.</p>
+  </div>
+</div>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-scrim" data-close></div>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
@@ -740,7 +766,7 @@ body.locked{overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 // business website per place (verified pages; the rest fall back to a web search until we have the real site)
-const SITES = {"Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
+const SITES = {"Optic 2300": "https://www.valthorens.com/en/commerce-service/optic-2300/", "Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
 // restaurants: straight to the menu when we have one
 const MENUS = {"Tango":"https://www.langleyhotels.eu/globalassets/hotels/hotel-tango/tango-a-la-carte-menu_a3_24-25.pdf"};
 const siteOf = p => SITES[p.name] || "https://www.google.com/search?q=" + encodeURIComponent(p.name.replace(/\s*·.*$/,"") + " " + (p.r === "lm" ? "Les Menuires" : "Val Thorens"));
@@ -905,6 +931,15 @@ const PLACES = [
 "free": true
 },
 {
+"cat": "gear",
+"name": "Optic 2300",
+"why": "החנות עם המבחר הכי גדול של משקפי שמש ומסכות סקי בוואל טורנס. גם משקפי ראייה. ברחוב Caron 66.",
+"map": "https://www.google.com/maps/search/?api=1&query=Optic+2300+66+Rue+de+Caron+Val+Thorens",
+"perk": "10%",
+"perkText": "10% הנחה על כל החנות. בקופה לוחצים על \"הנחה בקופה\" ומראים למוכר את המסך עם הלוגו שלנו.",
+"voucher": true
+},
+{
 "r": "lm",
 "cat": "rent",
 "name": "Intersport Reberty 2000 Premium",
@@ -945,7 +980,8 @@ PLACES.forEach((p,i) => {
     </div>` : ""}
     <div class="acts">
       ${p.name === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a>` : ""}
-      ${p.cat === "spa" && p.free ? "" : `<a class="btn ${p.name === "Ski Cool" ? "btn-line" : "btn-go"}" href="${MENUS[p.name] || siteOf(p)}" target="_blank" rel="noopener">${MENUS[p.name] ? "לתפריט" : "לאתר העסק"} ↗</a>`}
+      ${p.voucher ? `<button class="btn btn-go vch-open" type="button" data-i="${i}">הנחה בקופה</button>` : ""}
+      ${p.cat === "spa" && p.free ? "" : `<a class="btn ${p.name === "Ski Cool" || p.voucher ? "btn-line" : "btn-go"}" href="${MENUS[p.name] || siteOf(p)}" target="_blank" rel="noopener">${MENUS[p.name] ? "לתפריט" : "לאתר העסק"} ↗</a>`}
       ${p.cat === "spa" && p.free ? `<a class="map-a" href="${p.map}" target="_blank" rel="noopener">למידע נוסף ↗</a>` : `<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>`}
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
@@ -1017,7 +1053,7 @@ const COORDS = {
  "The Shelter":[45.2971531,6.585315],"Sk'ewok":[45.2980773,6.5805326],"Gaufres GEO":[45.2980837,6.5816226],
  "La Folie Douce":[45.3048797,6.5879161],"Le Malaysia":[45.2976387,6.5816092],
  "Le Board · Sport & Wellness":[45.2977631,6.580772],"שקיעה בפקלה":[45.2954782,6.5758228],
- "La Boulangerie de Val'Tho":[45.2979001,6.5809613],"שוק האיכרים":[45.2977447,6.5839838],
+ "La Boulangerie de Val'Tho":[45.2979001,6.5809613],"Optic 2300":[45.29795,6.58125],"שוק האיכרים":[45.2977447,6.5839838],
  "Intersport Reberty 2000 Premium":[45.3184838,6.5460889],"ESF Les Menuires · Reberty 2000":[45.3171958,6.5469363],"Sherpa Reberty 2000":[45.317772,6.54586]
 };
 // our hotels + landmarks (positions read from OpenStreetMap; * = approximate, check on site)
@@ -1035,7 +1071,7 @@ const LANDMARKS = [
  ["חניה P0",[45.29926,6.58347]],["חניה P1",[45.29838,6.58035]],["חניה P2",[45.2984,6.57444]],
  ["מרפאה, לה מניור (Centre Médical du Pelvoux)",[45.324956,6.539074],"lm"],["בית מרקחת, לה מניור",[45.3239856,6.5379371],"lm"],["קופות סקיפס, Reberty 2000",[45.319099,6.54536],"lm"]
 ];
-const CAT = {rent:["השכרת ציוד","#2E64C8"],school:["בתי ספר לסקי","#C8372D"],food:["מסעדות","#8B5A2B"],sweet:["קפה ומתוקים","#A8537F"],apres:["אפרה-סקי","#6941C6"],spa:["ספא ואטרקציות","#C27C12"],shop:["מאפייה ושוק","#4A5B6B"]};
+const CAT = {rent:["השכרת ציוד","#2E64C8"],school:["בתי ספר לסקי","#C8372D"],food:["מסעדות","#8B5A2B"],sweet:["קפה ומתוקים","#A8537F"],apres:["אפרה-סקי","#6941C6"],spa:["ספא ואטרקציות","#C27C12"],shop:["מאפייה ושוק","#4A5B6B"],gear:["חנויות ציוד","#2F7F7A"]};
 const svgNS = "http://www.w3.org/2000/svg";
 const town = document.getElementById("town"), tip = document.getElementById("tip");
 const pts = PLACES.map((p,i) => ({...p, i, ll: COORDS[p.name]})).filter(p => p.ll);
@@ -1148,7 +1184,8 @@ let OSM = null;
     sweet:'<path d="M5 9h11v5a5 5 0 0 1-10 0zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
     apres:'<path d="M6 3h12l-6 8zM12 11v9M8 20h8"/>',
     spa:'<path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/>',
-    shop:'<path d="M4 9h16l-1.5 11h-13zM8 9l4-6 4 6"/>'
+    shop:'<path d="M4 9h16l-1.5 11h-13zM8 9l4-6 4 6"/>',
+    gear:'<circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 13l1.5-6h2M20.5 13l-1.5-6h-2"/>'
   };
   const pinIcon = (c, on) => L.divIcon({className:"cat-pin"+(on?" on":""),iconSize:[30,38],iconAnchor:[15,36],tooltipAnchor:[0,-34],
     html:`<span style="--c:${CAT[c][1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[c]||""}</svg></span>`});
@@ -1288,7 +1325,7 @@ function setResort(r, keepMe){
 document.querySelectorAll(".rs-sw button").forEach(b => b.addEventListener("click", () => { if (b.dataset.r !== R) setResort(b.dataset.r); }));
 setResort(R, true);
 // search filter
-const KEYS = {rent:"השכרה ציוד סקי סנובורד מגפיים קסדה", school:"שיעור שיעורים הדרכה מדריך ילדים", food:"אוכל ארוחת ערב", sweet:"קפה וופל מתוק מהיר", apres:"בר מסיבה ערב לילה מועדון", spa:"ספא בריכה סאונה שקיעה אטרקציה", shop:"לחם קרואסון באגט שוק גבינות"};
+const KEYS = {rent:"השכרה ציוד סקי סנובורד מגפיים קסדה", school:"שיעור שיעורים הדרכה מדריך ילדים", food:"אוכל ארוחת ערב", sweet:"קפה וופל מתוק מהיר", apres:"בר מסיבה ערב לילה מועדון", spa:"ספא בריכה סאונה שקיעה אטרקציה", shop:"לחם קרואסון באגט שוק גבינות", gear:"חנות חנויות ציוד קנייה משקפיים משקפי שמש גוגלס מסכה"};
 const q = document.getElementById("q");
 const empty = document.getElementById("empty");
 document.getElementById("find-form").addEventListener("submit", e => { e.preventDefault(); q.dispatchEvent(new Event("input")); openSheet(q.value.trim() ? "search" : "all"); });
@@ -1310,7 +1347,7 @@ q.addEventListener("input", () => {
 
 // Hebrew spellings and keywords people may type for each place
 const ALIAS = {
-  "Sport 2000 Eskiador":"ספורט 2000 אסקיאדור", "Intersport Haut des Balcons":"אינטרספורט באלקון", "Skiset Goitschel 1":"סקיסט גויטשל", "Skiset Goitschel 2":"סקיסט גויטשל", "Skiset Snowberry":"סקיסט סנואוברי",
+  "Sport 2000 Eskiador":"ספורט 2000 אסקיאדור", "Optic 2300":"אופטיק משקפיים משקפי שמש גוגלס מסכת סקי", "Intersport Haut des Balcons":"אינטרספורט באלקון", "Skiset Goitschel 1":"סקיסט גויטשל", "Skiset Goitschel 2":"סקיסט גויטשל", "Skiset Snowberry":"סקיסט סנואוברי",
   "Ski Cool":"סקי קול שיעור", "ESF Val Thorens":"אי אס אף שיעור ילדים",
   "Le Grange":"לה גראנז' גרנז' צרפתי פונדו ראקלט", "Tango":"טנגו פיצה פיצות פסטה איטלקי", "Favela":"פאבלה מקסיקני טאקו בוריטו", "Steakhouse Club 72":"סטייקהאוס סטייק בשר המבורגר", "Jackie":"ג'קי סושי אסייתי",
   "The Shelter":"שלטר קפה", "Le Premio":"פרמיו קפה", "Winter Cafe":"וינטר קפה", "Sk'ewok":"סקיווק פנקייק קרפ", "Gaufres GEO":"גאופר וופל וופלים",
@@ -1405,6 +1442,21 @@ document.getElementById("map-fab").addEventListener("click", () => openSheet("ma
   hdr.addEventListener("transitionend", place);
   let wasOff = false; new MutationObserver(() => { const off = document.body.classList.contains("hdr-off"); if (off !== wasOff) { wasOff = off; place(); setTimeout(place, 380); } }).observe(document.body, {attributes:true, attributeFilter:["class"]});
   place(); setTimeout(place, 400);
+})();
+// "הנחה בקופה": full screen with our logo, the shop and the discount, to show the seller
+(() => {
+  const v = document.getElementById("vch"); let back = null;
+  const close = () => { v.hidden = true; if (document.getElementById("sheet").hidden) document.body.classList.remove("locked"); back && back.focus({preventScroll:true}); };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".vch-open");
+    if (b) { const p = PLACES[b.dataset.i]; back = b;
+      document.getElementById("vch-shop").textContent = p.name;
+      v.querySelector(".vch-off").textContent = p.perk + " הנחה";
+      document.getElementById("vch-d").textContent = new Date().toLocaleDateString("he-IL", {weekday:"long", day:"numeric", month:"numeric", year:"numeric"});
+      v.hidden = false; document.body.classList.add("locked"); v.querySelector(".vch-x").focus({preventScroll:true}); return; }
+    if (e.target.closest(".vch-x")) close();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !v.hidden) { e.stopImmediatePropagation(); close(); } }, true);
 })();
 // a perk popup closes when you tap anywhere else
 document.addEventListener("click", e => { if (e.target.closest(".pass,.perk-chip")) return; document.querySelectorAll(".perk-chip[aria-expanded=\"true\"]").forEach(b => { b.setAttribute("aria-expanded","false"); document.getElementById(b.getAttribute("aria-controls")).hidden = true; }); });
