@@ -215,7 +215,9 @@ body.locked .map-fab{opacity:0;pointer-events:none}
 .tile.wide.tile-tips{grid-column:1/-1;aspect-ratio:16/7;min-height:0}.tile{padding:14px;border-radius:var(--r-m)}.tile.wide{aspect-ratio:16/9}.tile-w{font-size:clamp(17px,5vw,24px)}.tile-h{font-size:14px}}
 
 /* top picks: two big partner cards right after the hero (VT only) */
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1399px) and (min-width:901px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat-c{min-height:260px}}
+.feat-c[data-f="optic"]::after{background:linear-gradient(180deg,rgba(20,24,40,.7),rgba(20,24,40,.6) 40%,rgba(20,24,40,.92))}
 .feat-c{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:300px;padding:20px;border-radius:var(--r-l);overflow:hidden;color:#fff;background:var(--navy-2) center/cover no-repeat;box-shadow:var(--lift)}
 .feat-c{cursor:pointer}
 .sheet .solo-off{display:none!important}
@@ -987,9 +989,9 @@ PLACES.forEach((p,i) => {
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
 });
 // top picks: the two partners we send everyone to, big on the main page
-[["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"]].forEach(([n,k,im]) => {
+[["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"],["Optic 2300","gear shop · משקפיים ומסכות","--im-gear"]].forEach(([n,k,im]) => {
   const i = PLACES.findIndex(p => p.name === n); if (i < 0) return; const p = PLACES[i];
-  const el = document.createElement("article"); el.className = "feat-c"; el.dataset.f = n === "Ski Cool" ? "cool" : "caron"; el.style.backgroundImage = `var(${im})`;
+  const el = document.createElement("article"); el.className = "feat-c"; el.dataset.f = n === "Ski Cool" ? "cool" : n === "Optic 2300" ? "optic" : "caron"; el.style.backgroundImage = `var(${im})`;
   el.innerHTML = `
     <span class="feat-k">${k}</span>
     <div class="top"><h3>${p.name}</h3>
@@ -998,11 +1000,11 @@ PLACES.forEach((p,i) => {
     <p class="why">${p.why}</p>
     <div class="acts fa">
       <a class="fa-side" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>
-      ${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה</a>` : `<button class="btn btn-go fa-prices" type="button">מחירון</button>`}
+      ${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה</a>` : p.voucher ? `<button class="btn btn-go vch-open" type="button" data-i="${i}">הנחה בקופה</button>` : `<button class="btn btn-go fa-prices" type="button">מחירון</button>`}
       <a class="fa-side nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>
     </div>`;
   // tapping the photo (not a button) opens the prices (Caron) or the lesson sign-up (Ski Cool)
-  el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", n === "Ski Cool" ? "הרשמה להדרכה" : "מחירים ופרטים");
+  el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", n === "Ski Cool" ? "הרשמה להדרכה" : p.voucher ? "פרטים והנחה" : "מחירים ופרטים");
   const go = () => n === "Ski Cool" ? openSheet("lessons") : openSheet(p.cat, i, true);
   el.addEventListener("click", e => { if (e.target.closest(".fa-prices") || !e.target.closest("a,button,.pass")) go(); });
   el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) go(); });
