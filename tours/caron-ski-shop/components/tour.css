@@ -72,4 +72,8 @@ html, body { height: 100%; background: var(--ink); font-family: var(--sans); }
 @media (max-width: 600px) {
   #angle-btn { top: 82px; right: auto; left: 56px; }
   #angle { top: 118px; right: auto; left: 56px; }
+  /* Smaller title card so it covers less of the photo */
+  .title-card { top: 10px; left: 48px; padding: 5px 10px 6px; }
+  .title-card img { height: 22px; }
+  .title-card p { font-size: .6rem; letter-spacing: .05em; }
 }

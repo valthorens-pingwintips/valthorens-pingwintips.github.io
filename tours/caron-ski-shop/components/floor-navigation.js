@@ -8,10 +8,17 @@
   var MAX_ANGLE = 40;  // a click counts as "towards a ring" if it is within this many degrees of it
   var viewer, cursor, walking = false, down = null;
 
+  // Small screens (a phone, or the tour inside a small box on a website) get smaller rings,
+  // so they keep the same size compared to the picture. 1000px wide or more = full size.
+  function screenScale() {
+    var w = (document.getElementById("tour") || document.body).clientWidth || 1000;
+    return Math.min(1, Math.max(0.45, w / 1000));
+  }
+
   // How a ring looks from where you stand: near your feet = big and round, far away = small and flat.
   function ringSize(pitch) {
     var d = Math.min(80, Math.max(6, -pitch));
-    var w = 74 * Math.min(1.7, Math.max(0.55, Math.tan(d * DEG) / Math.tan(25 * DEG)));
+    var w = 74 * screenScale() * Math.min(1.7, Math.max(0.55, Math.tan(d * DEG) / Math.tan(25 * DEG)));
     return { w: w, h: w * Math.sin(d * DEG) };
   }
 
