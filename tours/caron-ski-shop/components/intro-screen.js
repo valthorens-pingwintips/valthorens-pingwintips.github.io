@@ -20,7 +20,10 @@
       close(viewer, box);
       setTimeout(GuidedTour.play, 50);
     };
-    document.getElementById("intro-explore").focus();
+    // focus without scrolling: inside a website a normal focus() can jump the page (Ben, 16 Dec 2026)
+    if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) {
+      try { document.getElementById("intro-explore").focus({ preventScroll: true }); } catch (err) {}
+    }
   }
 
   window.IntroScreen = { start: start };

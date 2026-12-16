@@ -77,12 +77,19 @@
     return side;
   }
 
+  // Move the keyboard focus without scrolling. Inside a website (iframe), a normal focus()
+  // makes iPhones jump the whole page to the top (Ben, 16 Dec 2026). On touch screens we skip it.
+  function calmFocus(e) {
+    if (window.matchMedia && matchMedia("(pointer: coarse)").matches) return;
+    try { e.focus({ preventScroll: true }); } catch (err) { /* very old browser: no focus */ }
+  }
+
   function close() {
     if (!box) return;
     box.remove();
     box = null;
     document.removeEventListener("keydown", onKey);
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) calmFocus(lastFocus);
   }
 
   function onKey(e) { if (e.key === "Escape") close(); }
@@ -114,7 +121,7 @@
     document.body.appendChild(box);
 
     document.addEventListener("keydown", onKey);
-    x.focus();
+    calmFocus(x);
   }
 
   window.ProductPopup = { open: open, close: close };
