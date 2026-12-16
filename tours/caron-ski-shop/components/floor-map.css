@@ -38,8 +38,7 @@
 }
 #map-btn[aria-expanded="true"] { background: var(--wood); color: var(--ivory); }
 
-/* Phones: smaller map; the Map button sits under the title card. */
+/* Phones (and small boxes on a website): no map at all, the screen is too small (Ben, 16 Dec 2026). */
 @media (max-width: 600px) {
-  #floor-map { width: 190px; top: 128px; left: 56px; }
-  #map-btn { top: 82px; right: auto; left: 160px; }
+  #floor-map, #map-btn { display: none !important; }
 }

@@ -46,7 +46,27 @@
 /* Phones: smaller cards; the button shows only its icon. */
 @media (max-width: 600px) {
   #reel-bar { padding: 28px 10px 10px; gap: 8px; }
-  .reel-card { width: 92px; height: 60px; }
-  #guided-btn { width: 44px; height: 60px; justify-content: center; padding: 0; }
+  .reel-card { width: 76px; height: 48px; }
+  #guided-btn { width: 40px; height: 48px; justify-content: center; padding: 0; }
   #guided-btn b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* "Rooms" button (components/reel-toggle.js): the strip is hidden until it is opened. */
+#reel-bar.closed { display: none; }
+#reel-bar { padding-right: 120px; } /* room for the Rooms button on the right */
+#reel-toggle {
+  position: fixed; right: 16px; bottom: 14px; z-index: 6;
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; cursor: pointer;
+  border: 1px solid rgba(248, 244, 237, .7); background: rgba(36, 23, 15, .62); color: var(--ivory);
+  font: 600 .75rem var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  transition: background .2s, border-color .2s;
+}
+#reel-toggle:hover { background: rgba(36, 23, 15, .85); border-color: var(--ivory); }
+/* Small arrow: points up when closed ("open me"), down when open. */
+#reel-toggle i { width: 7px; height: 7px; border-left: 2px solid currentColor; border-top: 2px solid currentColor;
+  transform: translateY(2px) rotate(45deg); transition: transform .2s; }
+#reel-toggle[aria-expanded="true"] i { transform: translateY(-2px) rotate(225deg); }
+@media (max-width: 600px) {
+  #reel-bar { padding-right: 96px; }
+  #reel-toggle { right: 10px; bottom: 10px; height: 34px; padding: 0 10px; font-size: .66rem; }
 }

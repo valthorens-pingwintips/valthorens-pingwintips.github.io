@@ -38,4 +38,11 @@
   border: 2px solid rgba(248, 244, 237, .85); background: rgba(248, 244, 237, .12);
 }
 
+/* Phones and small boxes: thinner rings and smaller room names. */
+@media (max-width: 600px) {
+  .door-spot.floor-ring { border-width: 2px; }
+  .door-spot.floor-ring::after { border-width: 1.5px; }
+  .door-spot.floor-ring span { bottom: calc(100% + 4px); padding: 2px 6px; font-size: .64rem; }
+}
+
 @media (prefers-reduced-motion: reduce) { .door-spot.floor-ring::after { animation: none; } }
