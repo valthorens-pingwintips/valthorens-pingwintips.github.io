@@ -1,0 +1,45 @@
+/* Look of the small house map (components/floor-map.js). Uses the colors from tour.css. */
+
+/* The map sits under the title card, top left. */
+#floor-map {
+  position: fixed; top: 92px; left: 56px; z-index: 5;
+  width: 230px; padding: 10px 10px 6px;
+  background: rgba(248, 244, 237, .93); border-left: 3px solid var(--copper);
+}
+#floor-map[hidden] { display: none; }
+#floor-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+#floor-map .fm-note { font: .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-top: 4px; }
+
+/* Rooms: sand blocks with thin walnut walls. The room you are in turns darker. */
+.fm-area { cursor: pointer; }
+.fm-area rect { fill: var(--sand); stroke: var(--wood); stroke-width: 1.2; transition: fill .3s; }
+.fm-area:hover rect { fill: #e6d6c0; }
+.fm-area.on rect { fill: #dcc3a4; }
+.fm-area text { font-family: var(--sans); font-weight: 500; fill: var(--soft); text-anchor: middle; pointer-events: none; }
+.fm-area.on text { fill: var(--ink); }
+.fm-area:focus, .fm-area:focus-visible { outline: none; }
+.fm-area:focus-visible rect { stroke: var(--copper); stroke-width: 2.5; }
+
+/* Photo spots and the "you are here" dot. */
+.fm-spot { fill: var(--wood); opacity: .35; pointer-events: none; }
+.fm-here {
+  fill: var(--copper); stroke: var(--ivory); stroke-width: 2; pointer-events: none;
+  transition: cx .5s ease, cy .5s ease;
+  animation: fm-pulse 2s ease-in-out infinite;
+}
+@keyframes fm-pulse { 50% { stroke-width: 5; stroke: rgba(185, 119, 74, .35); } }
+@media (prefers-reduced-motion: reduce) { .fm-here { animation: none; transition: none; } }
+
+/* The "Map" button, next to "show angle" on the right of the title card. */
+#map-btn {
+  position: fixed; top: 16px; right: 120px; z-index: 5; cursor: pointer;
+  font: 500 .72rem var(--sans); letter-spacing: .06em; padding: .4rem .7rem;
+  border: 1px solid var(--wood); background: rgba(248, 244, 237, .93); color: var(--ink);
+}
+#map-btn[aria-expanded="true"] { background: var(--wood); color: var(--ivory); }
+
+/* Phones: smaller map; the Map button sits under the title card. */
+@media (max-width: 600px) {
+  #floor-map { width: 190px; top: 128px; left: 56px; }
+  #map-btn { top: 82px; right: auto; left: 160px; }
+}

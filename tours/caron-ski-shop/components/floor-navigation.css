@@ -1,0 +1,41 @@
+/* Look of the floor rings and the mouse ring (components/floor-navigation.js). */
+
+/* A door ring lying on the floor: ivory outline, see-through middle. JS sets its width/height. */
+.door-spot.floor-ring {
+  border-radius: 50%; cursor: pointer;
+  border: 3px solid rgba(248, 244, 237, .95);
+  background: rgba(248, 244, 237, .16);
+  box-shadow: 0 0 0 1px rgba(42, 28, 19, .28), inset 0 0 0 1px rgba(42, 28, 19, .28);
+  transition: background .2s, border-color .2s;
+}
+/* A small copper ring inside, gently breathing, so the eye finds it. */
+.door-spot.floor-ring::after {
+  content: ""; position: absolute; inset: 28%; border-radius: 50%;
+  border: 2px solid rgba(185, 119, 74, .9);
+  animation: ring-breathe 2.4s ease-in-out infinite;
+}
+@keyframes ring-breathe { 50% { inset: 18%; opacity: .45; } }
+
+/* Hover, keyboard focus, or "this is where your click will go". */
+.door-spot.floor-ring:hover, .door-spot.floor-ring.aim, .door-spot.floor-ring:focus-visible {
+  background: rgba(185, 119, 74, .45); border-color: #fff; outline: none;
+}
+
+/* The room name floats above the ring, only when you point at it (always shown on touch screens). */
+.door-spot.floor-ring span {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; padding: 3px 10px; font: 500 .8rem var(--sans); letter-spacing: .03em;
+  background: rgba(248, 244, 237, .95); color: var(--ink); border-bottom: 2px solid var(--copper);
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.door-spot.floor-ring:hover span, .door-spot.floor-ring.aim span, .door-spot.floor-ring:focus-visible span { opacity: 1; }
+@media (hover: none) { .door-spot.floor-ring span { opacity: .92; } }
+
+/* The soft ring that follows the mouse on the floor. */
+#floor-cursor {
+  display: none; position: fixed; z-index: 2; pointer-events: none;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  border: 2px solid rgba(248, 244, 237, .85); background: rgba(248, 244, 237, .12);
+}
+
+@media (prefers-reduced-motion: reduce) { .door-spot.floor-ring::after { animation: none; } }
