@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewra · Sample tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="components/vendor/pannellum.css">
+  <link rel="stylesheet" href="components/tour.css">
+  <link rel="stylesheet" href="components/product-popup.css">
+  <link rel="stylesheet" href="components/floor-map.css">
+  <link rel="stylesheet" href="components/floor-navigation.css">
+  <link rel="stylesheet" href="components/room-reel.css">
+  <link rel="stylesheet" href="components/intro-screen.css">
+</head>
+<body>
+  <div id="tour"></div>
+
+  <div class="title-card">
+    <img src="media/brand/viewra-logo-header.png" alt="Viewra">
+    <p id="tour-subtitle"></p>
+  </div>
+
+  <button id="map-btn" type="button">Map</button>
+  <div id="floor-map"><p class="fm-note">Floor plan · not to scale</p></div>
+
+
+  <div id="reel-bar">
+    <button id="guided-btn" type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Guided tour</b></button>
+    <nav id="room-menu" aria-label="Rooms"></nav>
+  </div>
+
+  <div id="intro">
+    <img src="media/brand/viewra-logo-light.png" alt="Viewra">
+    <p id="intro-subtitle"></p>
+    <div class="intro-buttons">
+      <button id="intro-explore" type="button">Explore</button>
+      <button id="intro-guided" type="button">&#9654; Guided tour</button>
+    </div>
+    <p class="intro-hint">Click the rings on the floor, or anywhere in the direction you want to go</p>
+  </div>
+
+  <script src="components/vendor/pannellum.js"></script>
+  <script src="data/rooms.js"></script>
+  <script src="data/products.js"></script>
+  <script src="data/floorplan.js"></script>
+  <script src="components/map-from-board.js"></script>
+  <script src="components/product-popup.js"></script>
+  <script src="components/floor-map.js"></script>
+  <script src="components/floor-navigation.js"></script>
+  <script src="components/room-reel.js"></script>
+  <script src="components/guided-tour.js"></script>
+  <script src="components/intro-screen.js"></script>
+  <script src="components/tour-start.js"></script>
+</body>
+</html>

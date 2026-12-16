@@ -1,0 +1,68 @@
+/* Look of the product window (components/product-popup.js). Uses the colors from tour.css. */
+
+/* Dark see-through layer over the tour. */
+.pp-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(36, 23, 15, .62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  animation: pp-fade .25s ease-out;
+}
+
+/* The card: photo on the left, details on the right. */
+.pp-card {
+  position: relative; display: grid; grid-template-columns: 1.25fr 1fr;
+  width: min(1040px, 100%); max-height: calc(100vh - 48px); overflow: hidden;
+  background: var(--ivory); color: var(--ink); border-top: 3px solid var(--copper);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  animation: pp-rise .3s ease-out;
+}
+
+.pp-close {
+  position: absolute; top: 10px; right: 12px; z-index: 2;
+  width: 38px; height: 38px; border: 0; cursor: pointer;
+  background: rgba(248, 244, 237, .9); color: var(--ink); font: 300 1.9rem/1 var(--sans);
+}
+.pp-close:hover { color: var(--copper); }
+
+/* Photo side. */
+.pp-photos { background: var(--sand); display: flex; flex-direction: column; min-height: 0; }
+.pp-big { flex: 1; min-height: 0; width: 100%; height: 100%; max-height: calc(100vh - 48px); object-fit: contain; padding: 24px; }
+.pp-thumbs { display: flex; gap: 8px; padding: 0 24px 20px; }
+.pp-thumbs button { width: 64px; height: 64px; padding: 0; border: 1px solid var(--line); background: var(--ivory); cursor: pointer; }
+.pp-thumbs button.on { border-color: var(--copper); box-shadow: 0 0 0 1px var(--copper); }
+.pp-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Details side. */
+.pp-details { padding: 44px 40px 36px; overflow-y: auto; }
+.pp-category { font: 500 .72rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--copper); }
+.pp-name { font: 500 2.3rem/1.05 var(--serif); margin: .55rem 0 1.4rem; }
+
+.pp-highlights { list-style: none; padding: 0; margin-bottom: 1.8rem; }
+.pp-highlights li { position: relative; padding-left: 1.2rem; margin-bottom: .55rem; font-size: .95rem; line-height: 1.5; color: var(--soft); }
+.pp-highlights li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--copper); transform: rotate(45deg); }
+
+.pp-specs { display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); font-size: .9rem; }
+.pp-specs dt, .pp-specs dd { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.pp-specs dt { color: var(--soft); padding-right: 1.5rem; }
+.pp-specs dd { text-align: right; font-weight: 500; }
+/* Prices: old price with a slanted line through it, new price in bold */
+.pp-old { position: relative; text-decoration: none; color: var(--soft); font-weight: 400; margin-right: .35rem; }
+.pp-old::after {
+  content: ""; position: absolute; left: -2px; right: -2px; top: 50%;
+  border-top: 1.5px solid #b9774a; transform: rotate(-14deg);
+}
+.pp-new { font-weight: 700; font-size: 1.08em; color: #2b1e16; margin-right: .25rem; }
+
+@keyframes pp-fade { from { opacity: 0; } }
+@keyframes pp-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .pp-backdrop, .pp-card { animation: none; } }
+
+/* Phones: photo on top, details below, the whole card scrolls. */
+@media (max-width: 760px) {
+  .pp-backdrop { padding: 12px; }
+  .pp-card { grid-template-columns: 1fr; overflow-y: auto; max-height: calc(100vh - 24px); }
+  .pp-big { height: 42vh; padding: 16px; }
+  .pp-thumbs { padding: 0 16px 14px; }
+  .pp-details { padding: 24px 20px 28px; overflow: visible; }
+  .pp-name { font-size: 1.9rem; }
+}
