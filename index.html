@@ -528,6 +528,10 @@ body.locked{overflow:hidden}
 .ls-f i{font-style:normal;color:var(--go)}
 .bk-form select{appearance:auto}
 .rt-st{display:flex;gap:6px}
+.rate-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);border-radius:var(--r-l);padding:30px 32px;color:#fff}
+.rate-box h2{margin:2px 0 4px;color:#fff}
+.rate-box p{margin:0;opacity:.85}
+@media (max-width:600px){.rate-box .btn{width:100%}}
 .rt-st button{border:0;background:none;padding:2px;cursor:pointer;line-height:0;color:var(--line-2)}
 .rt-st svg{width:40px;height:40px;fill:currentColor}
 .rt-st button.on{color:#F2B33D}
@@ -595,7 +599,7 @@ body.locked{overflow:hidden}
     </div>
     <ul class="sug" id="sug" role="listbox" aria-label="הצעות" hidden></ul>
   </form>
-  <div class="hero-actions"><a class="btn btn-go" href="#map">מה הכי קרוב אליי</a><a class="btn btn-ghost" href="#pick" id="open-all">כל ההמלצות</a><a class="btn btn-bake" href="#bakery">🥐 הזמנת מאפייה</a><a class="btn btn-ghost" href="#rate">⭐ דרגו את החופשה</a></div>
+  <div class="hero-actions"><a class="btn btn-go" href="#map">מה הכי קרוב אליי</a><a class="btn btn-ghost" href="#pick" id="open-all">כל ההמלצות</a><a class="btn btn-bake" href="#bakery">🥐 הזמנת מאפייה</a></div>
   <span class="scroll-cue" aria-hidden="true"></span>
 </div></section>
 
@@ -614,6 +618,10 @@ body.locked{overflow:hidden}
     <p>צוות הנציגים של פינגווין בוואל טורנס ובלה מניור. אנחנו גרים באתר כל העונה, מכירים את המקומות ומכירים את האנשים שמאחוריהם.</p>
   </div>
 </div></div></section>
+
+<section class="sec rate-sec" id="rate-cta" data-bg="about"><div class="wrap">
+  <div class="rate-box"><div><span class="sec-w">rate us</span><h2>איך היה?</h2><p>דקה אחת, ועוזרת לנו מאוד.</p></div><a class="btn btn-go" href="#rate">⭐ דרגו את החופשה</a></div>
+</div></section>
 </main>
 <div id="store" hidden>
 <section class="sec cat mapsec" id="map" data-k="map"><div class="wrap">
