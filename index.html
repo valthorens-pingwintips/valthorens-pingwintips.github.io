@@ -527,6 +527,19 @@ body.locked{overflow:hidden}
 .ls-f{display:grid;gap:6px;font:600 14px var(--he);color:var(--ink)}
 .ls-f i{font-style:normal;color:var(--go)}
 .bk-form select{appearance:auto}
+.rt-st{display:flex;gap:6px}
+.rt-st button{border:0;background:none;padding:2px;cursor:pointer;line-height:0;color:var(--line-2)}
+.rt-st svg{width:30px;height:30px;fill:currentColor}
+.rt-big .rt-st svg{width:40px;height:40px}
+.rt-st button.on{color:#F2B33D}
+.rt-st button:focus-visible{outline:2px solid var(--tq);border-radius:6px}
+.rt-ch{display:flex;flex-wrap:wrap;gap:8px}
+.rt-ch button{min-height:40px;padding:0 16px;border:1.5px solid var(--line-2);border-radius:999px;background:#fff;font:600 15px var(--he);color:var(--ink-2);cursor:pointer}
+.rt-ch button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rt-q{list-style:none;margin:0;padding:0;display:grid}
+.rt-q li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font:500 15px var(--he);color:var(--ink)}
+.rt-q li:last-child{border-bottom:0}
+.rt-q .rt-st svg{width:26px;height:26px}
 .feat-c .acts .btn-line{background:#fff;color:var(--ink);border-color:#fff}
 .bk-step2{display:flex;flex-direction:column;gap:12px}
 .bk-step2[hidden]{display:none}
@@ -590,7 +603,7 @@ body.locked{overflow:hidden}
     </div>
     <ul class="sug" id="sug" role="listbox" aria-label="הצעות" hidden></ul>
   </form>
-  <div class="hero-actions"><a class="btn btn-go" href="#map">מה הכי קרוב אליי</a><a class="btn btn-ghost" href="#pick" id="open-all">כל ההמלצות</a><a class="btn btn-bake" href="#bakery">🥐 הזמנת מאפייה</a></div>
+  <div class="hero-actions"><a class="btn btn-go" href="#map">מה הכי קרוב אליי</a><a class="btn btn-ghost" href="#pick" id="open-all">כל ההמלצות</a><a class="btn btn-bake" href="#bakery">🥐 הזמנת מאפייה</a><a class="btn btn-ghost" href="#rate">⭐ דרגו את החופשה</a></div>
   <span class="scroll-cue" aria-hidden="true"></span>
 </div></section>
 
@@ -733,6 +746,24 @@ body.locked{overflow:hidden}
       <button class="btn btn-go" type="submit">שליחה</button>
     </form>
     <div class="bk-done" id="ls-done" hidden><p>תודה! קיבלנו את הפרטים ונחזור אליכם במייל.</p><button class="btn btn-line" type="button" id="ls-again">הרשמה של משתתף נוסף</button></div>
+  </div>
+</div></section>
+<section class="sec cat" id="rate" data-k="about"><div class="wrap">
+  <div class="sec-h"><div><span class="sec-w">rate us</span><h2>איך היה?</h2><p class="intro">דקה אחת, ועוזרת לנו מאוד.</p></div></div>
+  <div class="bk">
+    <form class="bk-form rt-form" id="rt-form" novalidate>
+      <label><span>מלון <i>*</i></span><select name="h" required dir="ltr"><option value="">Select hotel</option></select></label>
+      <div class="ls-f rt-big"><span>החופשה <i>*</i></span><div class="rt-st" data-rt="v" role="radiogroup" aria-label="דירוג החופשה"></div></div>
+      <div class="ls-f rt-big"><span>הצוות <i>*</i></span><div class="rt-st" data-rt="c" role="radiogroup" aria-label="דירוג הצוות"></div></div>
+      <div class="ls-f"><span>מי מהצוות בלט?</span><div class="rt-ch" id="rt-who"></div></div>
+      <div class="ls-f"><span>דירוג מהיר</span><ul class="rt-q" id="rt-q"></ul></div>
+      <label><span>מה היה הכי טוב?</span><input name="g" maxlength="300"></label>
+      <label><span>מה לשפר?</span><input name="w" maxlength="300"></label>
+      <div class="ls-f"><span>תמליצו עלינו לחברים? <i>*</i></span><div class="bk-sw" role="group" aria-label="תמליצו עלינו לחברים?"><button type="button" data-yn="כן" aria-pressed="false">כן</button><button type="button" data-yn="לא" aria-pressed="false">לא</button></div></div>
+      <label><span>שם</span><input name="n" autocomplete="name" placeholder="לא חובה"></label>
+      <button class="btn btn-go" type="submit">שליחה</button>
+    </form>
+    <div class="bk-done" id="rt-done" hidden><p>תודה רבה! 💙 נתראה בחופשה הבאה.</p></div>
   </div>
 </div></section>
 
@@ -1585,6 +1616,46 @@ const markLate = () => { const l = lateNow(); document.querySelectorAll("[data-l
       .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
   });
 })();
+// ---- rating page (#rate): vacation + team, anonymous allowed; same web app, rows land in the tab "דירוגים" ----
+(() => {
+  const WEBAPP = "https://script.google.com/macros/s/AKfycbwoA4kl4XYLOMFmS2RMjdJBmccmFlbcDKPZbz0ifsrchIpiA4FEKKPd50bqHgbZh8hM/exec";
+  const HOTELS = ["Fitz Roy","Hotel Le Val Thorens","Hotel des 3 Vallées","Hotel Sherpa","Pashmina","Fahrenheit Seven","Koh-I Nor","Tourotel","Hameau du Kashmir · Hotel","Hameau du Kashmir · Apartments","L'Oxalys","Village Montana Plein Sud","Montana Soleil","Le Cheval Blanc","Les Balcons","Club du Soleil (Les Menuires)","Other"];
+  const TEAM = ["בן","יותם","דורון","קרן"];
+  const QUICK = [["mh","המלון"],["mr","השכרת ציוד"],["ms","בית ספר לסקי"],["mf","ארוחות"],["mt","הסעות"]];
+  const form = document.getElementById("rt-form"), done = document.getElementById("rt-done");
+  HOTELS.forEach(h => form.elements.h.add(new Option(h, h)));
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+  const val = {};
+  document.getElementById("rt-q").innerHTML = QUICK.map(([k,t]) => `<li><span>${t}</span><div class="rt-st" data-rt="${k}" role="radiogroup" aria-label="${t}"></div></li>`).join("");
+  form.querySelectorAll(".rt-st").forEach(g => {
+    const k = g.dataset.rt;
+    g.innerHTML = [1,2,3,4,5].map(n => `<button type="button" role="radio" aria-checked="false" aria-label="${n} מתוך 5" data-n="${n}">${star}</button>`).join("");
+    g.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      const n = +b.dataset.n; val[k] = val[k] === n && !g.closest(".rt-big") ? 0 : n;
+      g.querySelectorAll("button").forEach(x => { x.classList.toggle("on", +x.dataset.n <= val[k]); x.setAttribute("aria-checked", +x.dataset.n === val[k] ? "true" : "false"); }); });
+  });
+  const who = document.getElementById("rt-who");
+  who.innerHTML = TEAM.map(t => `<button type="button" aria-pressed="false">${t}</button>`).join("");
+  who.addEventListener("click", e => { const b = e.target.closest("button"); if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+  let yn = "";
+  const ynb = [...form.querySelectorAll("[data-yn]")];
+  ynb.forEach(b => b.addEventListener("click", () => { yn = b.dataset.yn; ynb.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); }));
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = k => form.elements[k].value.trim();
+    if (!v("h")) { form.elements.h.focus(); say("בחרו מלון."); return; }
+    if (!val.v) { say("דרגו את החופשה."); return; }
+    if (!val.c) { say("דרגו את הצוות."); return; }
+    if (!yn) { say("תמליצו עלינו? בחרו כן או לא."); return; }
+    const picked = [...who.querySelectorAll('[aria-pressed="true"]')].map(b => b.textContent).join(", ");
+    const body = new URLSearchParams({ kind: "rating", n: v("n"), h: v("h"), v: val.v, c: val.c, p: picked, g: v("g"), w: v("w"), y: yn });
+    QUICK.forEach(([k]) => body.set(k, val[k] || ""));
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    fetch(WEBAPP, { method: "POST", mode: "no-cors", body })
+      .then(() => { form.hidden = true; done.hidden = false; })
+      .catch(() => { btn.disabled = false; say("השליחה נכשלה. נסו שוב."); });
+  });
+})();
 // ---- sheet: tapping a topic opens its places right here, no jump down the page ----
 const sheet = document.getElementById("sheet"), sheetBody = document.getElementById("sheet-body"), sheetHead = document.getElementById("sheet-head"),
       sheetChips = document.getElementById("sheet-chips"), store = document.getElementById("store");
@@ -1650,8 +1721,8 @@ const bgSpy = new IntersectionObserver(entries => entries.forEach(en => {
   bg.classList.toggle("at-hero", k === "hero");
 }), { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-bg]").forEach(s => bgSpy.observe(s));
-// a shared link like .../#bakery or .../#lessons opens that window right away
-{ const k = location.hash.slice(1); if (CATS.some(c => c.id === k)) openSheet(k); }
+// a shared link like .../#bakery, .../#lessons or .../#rate opens that window right away
+{ const k = location.hash.slice(1); if (CATS.some(c => c.id === k)) { openSheet(k); addEventListener("load", () => setTimeout(() => { document.querySelector(".sheet-panel").scrollTop = 0; }, 0)); } }
 // snowfall: three depths, soft flakes, gentle wind and sway
 (function(){
   const cv = document.getElementById("snow"), cx = cv.getContext("2d");
