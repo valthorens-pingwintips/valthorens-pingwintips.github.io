@@ -314,6 +314,7 @@ html[data-r="lm"] #top-picks{display:none}
 .sc-dates b{color:var(--ink);font-weight:700}
 #skicool span[dir="ltr"]{white-space:nowrap}
 .sc-link{margin:0 0 14px}
+.sc-warn{margin:0 0 16px;padding:12px 14px;border-radius:var(--r-s);background:#fff;border-inline-start:4px solid var(--go);font:600 15px/1.5 var(--he);color:var(--ink)}
 @media (max-width:899px){.sc-card img{aspect-ratio:16/9}}
 /* 360 tour inside the Caron card (Ben 16.12) */
 .tour360{margin:12px 0 4px}.tour360 p{margin:0 0 8px;font:600 14.5px var(--he)}
@@ -1046,7 +1047,7 @@ PLACES.forEach((p,i) => {
     </div>` : ""}
     ${p.tour ? `<div class="tour360"><p>סיור וירטואלי 360° בחנות</p><iframe src="${p.tour}" loading="lazy" allow="fullscreen; accelerometer; gyroscope" allowfullscreen title="סיור 360° ב-${p.name}"></iframe></div>` : ""}
     <div class="acts">
-      ${p.name === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a><a class="btn btn-line" href="#skicool">מחירון</a>` : ""}
+      ${p.name === "Ski Cool" ? `<a class="btn btn-go" href="#skicool">מחירון והרשמה</a>` : ""}
       ${p.voucher ? `<button class="btn btn-go vch-open" type="button" data-i="${i}">הנחה בקופה</button>` : ""}
       ${p.cat === "spa" && p.free ? "" : `<a class="btn ${p.name === "Ski Cool" || p.voucher ? "btn-line" : "btn-go"}" href="${MENUS[p.name] || siteOf(p)}" target="_blank" rel="noopener">${MENUS[p.name] ? "לתפריט" : "לאתר העסק"} ↗</a>`}
       ${p.cat === "spa" && p.free ? `<a class="map-a" href="${p.map}" target="_blank" rel="noopener">למידע נוסף ↗</a>` : `<a class="map-a nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>`}
@@ -1096,9 +1097,10 @@ function scRender() {
   const html = `
     <div class="sc-hub">
       <p class="sc-season"><b>${SC_NAME[s]}</b>המחירים של השבוע הזה</p>
+      <p class="sc-warn">המחירים משתנים לפי התאריכים ומצב העונה. הם נקבעים על ידי בית הספר להדרכות, וכך זה עובד בכל אתר הסקי.</p>
       <div class="sc-tiles">${Object.entries(pages).map(([id, [f, h, m]]) => `<button class="sc-tile" type="button" data-sc="${id}" style="background-image:url(${img(f)})"><em>מ־<bdi dir="ltr">${m}</bdi></em><strong>${h}</strong><span>לפרטים ולמחירים</span></button>`).join("")}</div>
     </div>
-    ${Object.entries(pages).map(([id, p]) => `<div class="sc-page" data-scp="${id}" hidden><button class="btn btn-line sc-back" type="button">→ כל המחירים</button>${p[3]}</div>`).join("")}
+    ${Object.entries(pages).map(([id, p]) => `<div class="sc-page" data-scp="${id}" hidden><button class="btn btn-line sc-back" type="button">→ כל המחירים</button>${p[3]}<p class="sc-note">המחירים ל${SC_NAME[s]}. הם משתנים לפי התאריכים ומצב העונה ונקבעים על ידי בית הספר.</p></div>`).join("")}
     <div class="sc-foot">
       <a class="btn btn-go" href="#lessons">הרשמה להדרכה</a>
       <p class="sc-dates"><b>עונה גבוהה:</b> ${dates("high")}<br><b>עונה בינונית:</b> ${dates("mid")}<br><b>עונה נמוכה:</b> ${dates("low")}</p>
@@ -1127,12 +1129,12 @@ scRender();
     <p class="why">${p.why}</p>
     <div class="acts fa">
       <a class="fa-side" href="${siteOf(p)}" target="_blank" rel="noopener">לאתר העסק ↗</a>
-      ${n === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה</a>` : p.voucher ? `<button class="btn btn-go vch-open" type="button" data-i="${i}">הנחה בקופה</button>` : `<button class="btn btn-go fa-prices" type="button">מחירון</button>`}
+      ${n === "Ski Cool" ? `<a class="btn btn-go" href="#skicool">מחירון והרשמה</a>` : p.voucher ? `<button class="btn btn-go vch-open" type="button" data-i="${i}">הנחה בקופה</button>` : `<button class="btn btn-go fa-prices" type="button">מחירון</button>`}
       <a class="fa-side nav-a" data-i="${i}" href="${p.map}" target="_blank" rel="noopener">ניווט ↗</a>
     </div>`;
   // tapping the photo (not a button) opens the prices (Caron) or the lesson sign-up (Ski Cool)
   el.tabIndex = 0; el.setAttribute("role", "link"); el.setAttribute("aria-label", n === "Ski Cool" ? "הרשמה להדרכה" : p.voucher ? "פרטים והנחה" : "מחירים ופרטים");
-  const go = () => n === "Ski Cool" ? openSheet("lessons") : openSheet(p.cat, i, true);
+  const go = () => n === "Ski Cool" ? openSheet("skicool") : openSheet(p.cat, i, true);
   el.addEventListener("click", e => { if (e.target.closest(".fa-prices") || !e.target.closest("a,button,.pass")) go(); });
   el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) go(); });
   document.getElementById("feat").appendChild(el);
