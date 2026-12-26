@@ -314,6 +314,9 @@ html[data-r="lm"] #top-picks{display:none}
 .sc-dates b{color:var(--ink);font-weight:700}
 #skicool span[dir="ltr"]{white-space:nowrap}
 .sc-link{margin:0 0 14px}
+.sc-pt{display:grid;gap:14px}
+.sc-pt h4{margin:0 0 8px;font:800 17px var(--he);color:var(--ink)}
+@media (min-width:900px){.sc-pt{grid-template-columns:1fr 1fr}}
 .sc-warn{margin:0 0 16px;padding:12px 14px;border-radius:var(--r-s);background:#fff;border-inline-start:4px solid var(--go);font:600 15px/1.5 var(--he);color:var(--ink)}
 @media (max-width:899px){.sc-card img{aspect-ratio:16/9}}
 /* 360 tour inside the Caron card (Ben 16.12) */
@@ -1089,9 +1092,11 @@ function scRender() {
     more: ["cool-mountain", "קורסים מתקדמים", `${eur(from(SC.more))}`, `<h3>קורסים מתקדמים</h3><p>לגולשים שכבר מרגישים בטוח ורוצים יותר. המחיר לאדם, ל־6 ימים.</p><div class="sc-cards">${SC.more.map(r => card([r[0], r[1], r[2].replace("AFT", aft), r[3]])).join("")}</div>`],
     fun: ["night", "חוויות", `${eur(from(SC.fun))}`, `<h3>חוויות</h3><p>פעילות אחת, אחר הצהריים או בערב. המחיר לאדם.</p><div class="sc-cards">${SC.fun.map(r => card([r[0], r[1], r[2].replace("FB", fb).replace("PC", pc), r[3]])).join("")}</div>`],
     priv: ["private", "שיעור פרטי", `${eur(Math.min(...SC.priv[0][k+1]))}`, `<h3>שיעור פרטי</h3><p>סקי, סנובורד, אוף־פיסט, ספליטבורד, פריסטייל. המחיר לשיעור, לכל הקבוצה.</p><img class="sc-hero" src="${img("private")}" alt="" loading="lazy">
-      <table class="sc-t"><thead><tr><th></th><th>1 · בוקר</th><th>1 · צהריים</th><th>2–3 · בוקר</th><th>2–3 · צהריים</th></tr></thead>
-      <tbody>${SC.priv.map(r => `<tr><td>${r[0]}</td>${r[k+1].map(v => `<td>${eur(v)}</td>`).join("")}</tr>`).join("")}
-      <tr><td>יום שלם</td><td colspan="4">${eur(SC.day[k])}</td></tr></tbody></table>
+      <div class="sc-pt">${[["👤 אדם אחד", 0], ["👥 2–3 אנשים", 2]].map(([who, o]) => `<div><h4>${who}</h4>
+        <table class="sc-t"><thead><tr><th>משך השיעור</th><th>בוקר</th><th>צהריים</th></tr></thead>
+        <tbody>${SC.priv.map(r => `<tr><td>${r[0]}</td><td>${eur(r[k+1][o])}</td><td>${eur(r[k+1][o+1])}</td></tr>`).join("")}
+        <tr><td>יום שלם</td><td colspan="2">${eur(SC.day[k])}</td></tr></tbody></table></div>`).join("")}</div>
+      <p class="sc-note">המחיר הוא לשיעור כולו, לא לאדם. בוקר: מתחיל ב־9:00 · צהריים: מתחיל מ־12:00 ואילך.</p>
       <p class="sc-priv-go"><button class="btn btn-go" type="button" data-pick="private">להרשמה לשיעור פרטי</button></p><p class="sc-note">4–5 אנשים: מחיר לפי בקשה · אין שיעור פרטי שמתחיל ב־10:00${early ? " · עד 5.2 שיעורי אחר הצהריים מתחילים חצי שעה מוקדם יותר" : ""}</p>`]
   };
   const html = `
