@@ -816,7 +816,7 @@ html[data-r="lm"] .btn-vids{display:none}/* הסרטונים הם רק למלו�
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 // business website per place (verified pages; the rest fall back to a web search until we have the real site)
-const SITES = {"Optic 2300": "https://www.valthorens.com/en/commerce-service/optic-2300/", "Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
+const SITES = {"Le 360": "https://360valthorens.com/", "Igloo Bar · Village Igloo": "https://ski.valthorens.com/en/val-thorens-igloo-village/", "Optic 2300": "https://www.valthorens.com/en/commerce-service/optic-2300/", "Sport 2000 Eskiador": "https://location-ski.sport2000.fr/magasins/204-sport-2000-eskiador-val-thorens", "Intersport Haut des Balcons": "https://www.intersportrent.com/en/fr/skirental-valthorens", "Skiset Goitschel 2": "https://www.valthorens.com/en/sociopro/goitschel-sport-2-skiset", "Ski Cool": "https://www.checkyeti.com/en/p/558/ski-cool", "ESF Val Thorens": "https://www.valthorens.com/en/?p=11837", "Tango": "https://savoie-mont-blanc.com/en/restaurants/restaurant-tango-alpine-kitchen-6623011", "Steakhouse Club 72": "https://club-72.com/", "Jackie": "https://www.valthorens.com/en/equipement/jackie/", "La Folie Douce": "https://www.valthorens.com/en/equipement/la-folie-douce-val-thorens/", "Le Malaysia": "https://www.valthorens.com/en/?p=12151", "Le Board · Sport & Wellness": "https://www.valthorens.com/en/equipement/espace-bien-etre-centre-sportif-le-board/", "Le Grange": "https://www.restaurant-lagrange-valthorens.com/", "Winter Cafe": "http://www.wintercafe.fr/", "Gaufres GEO": "https://www.valthorens.com/en/sociopro/gaufres-geo"};
 // restaurants: straight to the menu when we have one
 const MENUS = {"Tango":"https://www.langleyhotels.eu/globalassets/hotels/hotel-tango/tango-a-la-carte-menu_a3_24-25.pdf"};
 const siteOf = p => SITES[p.name] || "https://www.google.com/search?q=" + encodeURIComponent(p.name.replace(/\s*·.*$/,"") + " " + (p.r === "lm" ? "Les Menuires" : "Val Thorens"));
@@ -948,6 +948,18 @@ const PLACES = [
 "name": "La Folie Douce",
 "why": "אפרה-סקי על ההר, בראש הרכבלים Plein Sud ו-Pionniers: בר, מסעדת La Fruitière, אוכל רחוב והופעות חיות. מתחיל בסביבות 15:00.",
 "map": "https://www.google.com/maps/place/La+Folie+Douce/@45.3048797,6.5879161,17z"
+},
+{
+"cat": "apres",
+"name": "Le 360",
+"why": "בר אפרה-סקי על המסלול, קצת מעל העיירה: רוקדים בנעלי סקי לדי-ג'יי האוס וטכנו. פתוח כל יום, בערך 11:00–18:00. אפשר להגיע גם ברגל מהעיירה.",
+"map": "https://www.google.com/maps/search/?api=1&query=45.286502,6.584037"
+},
+{
+"cat": "apres",
+"name": "Igloo Bar · Village Igloo",
+"why": "בר שבנוי כולו משלג וקרח, עם פסלי קרח, על מסלול ירוק בגובה 2,400 מ׳. פתוח כל יום 10:00–17:00 לקפה או משקה. בערבים, בהזמנה מראש: אפרטיף או ארוחת פונדו בתוך האיגלו.",
+"map": "https://www.google.com/maps/search/?api=1&query=Village+Igloo+Val+Thorens"
 },
 {
 "cat": "apres",
@@ -1154,11 +1166,13 @@ const COORDS = {
  "Ski Cool":[45.2958892,6.5792294],"ESF Val Thorens":[45.295345,6.581789],
  "Le Grange":[45.2968414,6.5771344],"Tango":[45.2981775,6.5844698],"Favela":[45.297299,6.5848624],"Steakhouse Club 72":[45.2971047,6.5853075],"Jackie":[45.2970354,6.583854],
  "The Shelter":[45.2971531,6.585315],"Sk'ewok":[45.2980773,6.5805326],"Gaufres GEO":[45.2980837,6.5816226],
- "La Folie Douce":[45.3048797,6.5879161],"Le Malaysia":[45.2976387,6.5816092],
+ "La Folie Douce":[45.3048797,6.5879161],"Le 360":[45.286502,6.584037],"Igloo Bar · Village Igloo":[45.2915,6.5880],"Le Malaysia":[45.2976387,6.5816092],
  "Le Board · Sport & Wellness":[45.2977631,6.580772],
  "La Boulangerie de Val'Tho":[45.2979001,6.5809613],"Optic 2300":[45.29795,6.58125],"שוק האיכרים":[45.2977447,6.5839838],
  "Intersport Reberty 2000 Premium":[45.3184838,6.5460889],"ESF Les Menuires · Reberty 2000":[45.3171958,6.5469363],"Sherpa Reberty 2000":[45.317772,6.54586]
 };
+// on the mountain, not in town: left out when the map frames the town
+const ON_SLOPES = ["La Folie Douce","Le 360","Igloo Bar · Village Igloo"];
 // our hotels + landmarks (positions read from OpenStreetMap; * = approximate, check on site)
 const HOTELS = [
  ["Fitz Roy",[45.2981,6.5828]],["Hotel Le Val Thorens",[45.2977,6.58312]],["Hotel des 3 Vallées",[45.2972,6.5839]],
@@ -1182,7 +1196,7 @@ const pts = PLACES.map((p,i) => ({...p, i, ll: COORDS[p.name]})).filter(p => p.l
 const navUrl = p => "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + (p.ll ? p.ll.join(",") : encodeURIComponent(p.name + " " + RESORTS[rOf(p)].q));
 document.querySelectorAll("a.nav-a").forEach(a => { const p = PLACES[a.dataset.i]; a.href = navUrl({...p, ll: COORDS[p.name]}); });
 const lat0 = 45.2985, kx = Math.cos(lat0*Math.PI/180)*111320, ky = 110574; // metres per degree
-const inTown = pts.filter(p => rOf(p) === "vt" && p.name !== "La Folie Douce");
+const inTown = pts.filter(p => rOf(p) === "vt" && !ON_SLOPES.includes(p.name));
 const xs = inTown.map(p => p.ll[1]*kx), ys = inTown.map(p => -p.ll[0]*ky);
 const pad = 70, minX = Math.min(...xs)-pad, maxX = Math.max(...xs)+pad, minY = Math.min(...ys)-pad, maxY = Math.max(...ys)+pad;
 const W = maxX-minX, H = maxY-minY, u = W/Math.max(300, town.getBoundingClientRect().width || 600);
@@ -1239,7 +1253,7 @@ let OSM = null;
   if (!window.L) return;
   const box = document.getElementById("lmap"), canvas = box.parentElement;
   box.hidden = false; canvas.classList.add("has-osm");
-  const townOf = r => { const ll = pts.filter(p=>rOf(p)===r && p.name!=="La Folie Douce").map(p=>p.ll).concat(HOTELS.filter(h=>(h[2]||"vt")===r).map(h=>h[1])); return L.latLngBounds(ll).pad(ll.length < 6 ? 0.8 : 0.12); };
+  const townOf = r => { const ll = pts.filter(p=>rOf(p)===r && !ON_SLOPES.includes(p.name)).map(p=>p.ll).concat(HOTELS.filter(h=>(h[2]||"vt")===r).map(h=>h[1])); return L.latLngBounds(ll).pad(ll.length < 6 ? 0.8 : 0.12); };
   let town = townOf(R);
   const local = L.latLngBounds([[45.2938,6.5730],[45.3062,6.5900]]);
   const ski = L.latLngBounds([[45.255,6.500],[45.345,6.650]]); // Val Thorens + Les Menuires ski area
