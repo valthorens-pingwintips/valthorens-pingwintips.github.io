@@ -269,6 +269,24 @@ html[data-r="lm"] #top-picks{display:none}
 .pr-btn[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
 .pr-note{margin:0;background:var(--go);color:#fff;border-radius:var(--r-s);padding:12px 14px;font:800 16px/1.4 var(--he);text-align:center}
 .pr-extra{margin:0;padding:0 18px 0 0;font:600 14.5px var(--he);color:var(--go)}
+/* Ski Cool prices (Ben 26.12): the season is picked from today's date */
+.sc-pr{display:grid;gap:12px;background:var(--snow);border-radius:var(--r-s);padding:12px 14px}
+.sc-pr h4{margin:0;font:800 16px var(--he);color:var(--ink)}
+.sc-pr h4 span{font:700 12.5px var(--he);color:#fff;background:var(--tq-ink);border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:2px}
+.sc-pr h5{margin:4px 0 0;font:800 14px var(--he);color:var(--tq-ink)}
+.sc-pr .pr-list li{font-size:14.5px;padding:6px 0}
+.sc-pr .pr-list small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.sc-t{width:100%;border-collapse:collapse;font:500 14px var(--he);color:var(--ink)}
+.sc-t th,.sc-t td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.sc-t th{font-weight:700;font-size:12.5px;color:var(--muted)}
+.sc-t td:first-child,.sc-t th:first-child{text-align:right}
+.sc-t td{direction:ltr}.sc-t td:first-child{direction:rtl}
+.sc-t tr:last-child td{border-bottom:0}
+.sc-pr .sc-f{margin:0;font:400 12.5px/1.5 var(--he);color:var(--muted)}
+.sc-pr .sc-f b{color:var(--ink);font-weight:700}
+#lessons .sc-pr{margin-bottom:14px}
+.sc-pr{max-width:680px}
+.sc-pr span[dir="ltr"]{white-space:nowrap}
 /* 360 tour inside the Caron card (Ben 16.12) */
 .tour360{margin:12px 0 4px}.tour360 p{margin:0 0 8px;font:600 14.5px var(--he)}
 .tour360 iframe{display:block;width:100%;height:70vh;min-height:320px;border:0;border-radius:12px;background:#1b1713}
@@ -719,6 +737,7 @@ body.locked{overflow:hidden}
 
 <section class="sec cat" id="lessons" data-k="school"><div class="wrap">
   <div class="sec-h"><div><span class="sec-w">ski cool</span><h2>הרשמה להדרכה</h2><p class="intro">משאירים פרטים, ואנחנו חוזרים אליכם עם הצעה מ-Ski Cool.</p></div></div>
+  <div class="sc-pr"></div>
   <div class="bk">
     <form class="bk-form" id="ls-form" novalidate>
       <p class="bk-en">🕕 נרשמים עד <b>18:00</b> בכל יום. ממלאים <b>באנגלית בלבד</b>, משתתף אחד בכל טופס.</p>
@@ -985,6 +1004,7 @@ PLACES.forEach((p,i) => {
       <ul class="pr-list">${p.prices.map(([n,f,a]) => `<li><span>${n}</span><span class="pr-v"><b class="pr-full">${f} €</b><span class="pr-after"><s>${f} €</s> <b>${a} €</b> <em>-${Math.round((1 - a/f) * 100)}%</em></span></span></li>`).join("")}</ul>
       ${p.extra ? `<ul class="pr-extra">${p.extra.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
     </div>` : ""}
+    ${p.name === "Ski Cool" ? `<div class="sc-pr"></div>` : ""}
     ${p.tour ? `<div class="tour360"><p>סיור וירטואלי 360° בחנות</p><iframe src="${p.tour}" loading="lazy" allow="fullscreen; accelerometer; gyroscope" allowfullscreen title="סיור 360° ב-${p.name}"></iframe></div>` : ""}
     <div class="acts">
       ${p.name === "Ski Cool" ? `<a class="btn btn-go" href="#lessons">הרשמה להדרכה</a>` : ""}
@@ -994,6 +1014,55 @@ PLACES.forEach((p,i) => {
     </div>`;
   document.querySelector(`.places[data-cat="${p.cat}"]`).appendChild(li);
 });
+// Ski Cool prices 2026/27 (brochure "Offre 26-27 - PINGWIN", Ben 26.12): final client prices.
+// The season comes from today's Paris date; on Saturday we show the coming lesson week (Sunday).
+const SC_SEASONS = [["low","2026-11-21","2026-12-18"],["high","2026-12-19","2027-01-01"],["mid","2027-01-02","2027-02-05"],["high","2027-02-06","2027-03-05"],["mid","2027-03-06","2027-03-26"],["high","2027-03-27","2027-04-16"],["mid","2027-04-17","2027-04-23"],["low","2027-04-24","2027-05-02"]];
+const SC_NAME = {low:"עונה נמוכה", mid:"עונה בינונית", high:"עונה גבוהה"};
+const SC = {
+  // [name, note, low, mid, high] · price per person, 6 days Sun-Fri
+  group: [["סקי ילדים","גילאי 5–12",300,300,340],["סנובורד ילדים, סקי וסנובורד מבוגרים","ילדים 8–12 · מבוגרים מגיל 13",270,300,340]],
+  more: [["Cool Ride · נוער","גילאי 12–16, פארקים ואוף־פיסט, 6 ימים",400,400,400],["Cool Mountain · אוף־פיסט","מגיל 16, ציוד בטיחות כלול, 6 ימים",430,430,450]],
+  // [length, low:[1 AM,1 PM,2-3 AM,2-3 PM], mid, high] · price per lesson, not per person
+  priv: [["שעה וחצי",[118.5,109.5,126,114],[132,114,136.5,118.5],[160.5,127.5,168,130.5]],["שעתיים",[158,146,168,152],[176,152,182,158],[214,170,224,174]],["3 שעות",[237,219,252,228],[264,228,273,237],[321,255,336,261]]],
+  day: {low:550, mid:600, high:650}
+};
+function scSeason() {
+  const now = new Date(new Date().toLocaleString("en-US", {timeZone:"Europe/Paris"}));
+  if (now.getDay() === 6) now.setDate(now.getDate() + 1);
+  const d = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const hit = SC_SEASONS.find(([, a, b]) => d >= a && d <= b);
+  return {s: hit ? hit[0] : "low", early: d <= "2027-02-05"};
+}
+function scRender() {
+  const {s, early} = scSeason(), k = {low:2, mid:3, high:4}[s], pk = {low:1, mid:2, high:3}[s];
+  const eur = n => (n % 1 ? n.toFixed(2) : n) + " €";
+  const li = r => `<li><span>${r[0]}<small>${r[1]}</small></span><span class="pr-v"><b>${eur(r[k])}</b></span></li>`;
+  const dd = x => x.slice(8).replace(/^0/,"") + "." + x.slice(5,7).replace(/^0/,"");
+  const dates = t => SC_SEASONS.filter(r => r[0] === t).map(r => `${dd(r[1])}–${dd(r[2])}`).join(", ");
+  const html = `
+    <h4>מחירי Ski Cool<span>${SC_NAME[s]}</span></h4>
+    <h5>הדרכה קבוצתית · לאדם, 6 ימים</h5>
+    <ul class="pr-list">${SC.group.map(li).join("")}</ul>
+    <p class="sc-f">ראשון 10:30–12:30 · שני–שישי 9:00–12:00 · עד 8 בקבוצה</p>
+    <h5>קורסים מתקדמים · לאדם</h5>
+    <ul class="pr-list">${SC.more.map(li).join("")}</ul>
+    <h5>חוויות · לאדם</h5>
+    <ul class="pr-list">
+      <li><span>פאט בייק<small>3–10 אנשים, ${early ? "17:00–19:00" : "17:30–19:30"}, אופניים וקסדה כלולים</small></span><span class="pr-v"><b>75 €</b></span></li>
+      <li><span>סקי לילה או ספליטבורד<small>כ־3 שעות, מתוכן שעה וחצי עלייה</small></span><span class="pr-v"><b>75 €</b></span></li>
+      <li><span>משחק צילום לילדים<small>3–8 ילדים, ${early ? "14:00–16:30" : "14:30–17:00"}</small></span><span class="pr-v"><b>30 €</b></span></li>
+    </ul>
+    <h5>שיעור פרטי · מחיר לשיעור</h5>
+    <table class="sc-t"><thead><tr><th></th><th>1 · בוקר</th><th>1 · צהריים</th><th>2–3 · בוקר</th><th>2–3 · צהריים</th></tr></thead>
+      <tbody>${SC.priv.map(r => `<tr><td>${r[0]}</td>${r[pk].map(v => `<td>${eur(v)}</td>`).join("")}</tr>`).join("")}
+      <tr><td>יום שלם</td><td colspan="4">${eur(SC.day[s])}</td></tr></tbody></table>
+    <p class="sc-f">סקי, סנובורד, אוף־פיסט ועוד · 4–5 אנשים: מחיר לפי בקשה · אין שיעור פרטי שמתחיל ב־10:00</p>
+    <p class="sc-f"><b>גבוהה:</b> ${dates("high")} · <b>בינונית:</b> ${dates("mid")} · <b>נמוכה:</b> ${dates("low")}</p>`;
+  // number ranges (5–12, 9:00–12:00, 19.12–1.1) stay left-to-right inside the Hebrew text
+  const out = html.replace(/\d[\d:.]*–\d[\d:.]*/g, m => `<span dir="ltr">${m}</span>`);
+  document.querySelectorAll(".sc-pr").forEach(el => el.innerHTML = out);
+}
+scRender();
 // top picks: the two partners we send everyone to, big on the main page
 [["Caron Ski Shop","rentals · השכרת ציוד","--im-rent"],["Ski Cool","ski school · הדרכות סקי","--im-school"],["Optic 2300","gear shop · משקפיים ומסכות","--im-gear"]].forEach(([n,k,im]) => {
   const i = PLACES.findIndex(p => p.name === n); if (i < 0) return; const p = PLACES[i];
