@@ -292,6 +292,15 @@ html[data-r="lm"] #top-picks{display:none}
 .sc-card h4{margin:0;font:800 17px var(--he);color:var(--ink)}
 .sc-card p{margin:0;font:400 14px/1.5 var(--he);color:var(--muted)}
 .sc-card b{font:800 20px var(--he);color:var(--tq-ink);direction:ltr;text-align:right}
+.sc-card[data-pick]{cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sc-card[data-pick]:hover{transform:translateY(-3px)}
+.sc-card[data-pick]:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.sc-card .sc-buy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 0}
+.sc-card .sc-buy .btn{min-height:40px;padding:0 18px;font-size:15px}
+.sc-priv-go{margin:14px 0 0}
+.ls-pick{margin:0 0 4px;display:flex;align-items:center;gap:10px;background:var(--tq);color:var(--navy);border-radius:var(--r-s);padding:10px 14px;font:700 15px var(--he)}
+.ls-pick[hidden]{display:none}
+.ls-pick button{margin-inline-start:auto;border:0;background:transparent;color:var(--navy);font:700 13.5px var(--he);text-decoration:underline;cursor:pointer}
 .sc-note{margin:14px 0 0;font:400 13.5px/1.6 var(--he);color:var(--muted)}
 .sc-hero{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:var(--r-m);display:block;margin-bottom:14px}
 .sc-t{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r-m);overflow:hidden;font:500 14.5px var(--he);color:var(--ink)}
@@ -765,6 +774,7 @@ html[data-r="lm"] .btn-vids{display:none}/* הסרטונים הם רק למלו�
   <p class="sc-link"><a class="btn btn-line" href="#skicool">למחירון Ski Cool</a></p>
   <div class="bk">
     <form class="bk-form" id="ls-form" novalidate>
+      <p class="ls-pick" id="ls-pick" hidden><span></span><button type="button">ביטול</button></p>
       <p class="bk-en">🕕 נרשמים עד <b>18:00</b> בכל יום. ממלאים <b>באנגלית בלבד</b>, משתתף אחד בכל טופס.</p>
       <label><span>שם מלא <i>*</i></span><input name="n" autocomplete="name" required dir="ltr" lang="en" placeholder="Full name"></label>
       <label><span>גיל <i>*</i></span><input name="a" type="number" inputmode="numeric" min="3" max="99" required dir="ltr" placeholder="Age"></label>
@@ -1068,7 +1078,7 @@ function scRender() {
   const {s, early} = scSeason(), k = {low:0, mid:1, high:2}[s];
   const eur = n => (n % 1 ? n.toFixed(2) : n) + " €";
   const img = f => `skicool/${f}.jpg`;
-  const card = ([f, h, p, v]) => `<article class="sc-card"><img src="${img(f)}" alt="" loading="lazy"><div><h4>${h}</h4><p>${p}</p><b>${eur(Array.isArray(v) ? v[k] : v)}</b></div></article>`;
+  const card = ([f, h, p, v]) => `<article class="sc-card" data-pick="${f}" tabindex="0" role="button" aria-label="הרשמה: ${h}"><img src="${img(f)}" alt="" loading="lazy"><div><h4>${h}</h4><p>${p}</p><div class="sc-buy"><b>${eur(Array.isArray(v) ? v[k] : v)}</b><span class="btn btn-go">להרשמה</span></div></div></article>`;
   const dd = x => x.slice(8).replace(/^0/,"") + "." + x.slice(5,7).replace(/^0/,"");
   const dates = t => SC_SEASONS.filter(r => r[0] === t).map(r => `${dd(r[1])}–${dd(r[2])}`).join(", ");
   const from = a => Math.min(...a.map(r => Array.isArray(r[3]) ? r[3][k] : r[3]));
@@ -1081,7 +1091,7 @@ function scRender() {
       <table class="sc-t"><thead><tr><th></th><th>1 · בוקר</th><th>1 · צהריים</th><th>2–3 · בוקר</th><th>2–3 · צהריים</th></tr></thead>
       <tbody>${SC.priv.map(r => `<tr><td>${r[0]}</td>${r[k+1].map(v => `<td>${eur(v)}</td>`).join("")}</tr>`).join("")}
       <tr><td>יום שלם</td><td colspan="4">${eur(SC.day[k])}</td></tr></tbody></table>
-      <p class="sc-note">4–5 אנשים: מחיר לפי בקשה · אין שיעור פרטי שמתחיל ב־10:00${early ? " · עד 5.2 שיעורי אחר הצהריים מתחילים חצי שעה מוקדם יותר" : ""}</p>`]
+      <p class="sc-priv-go"><button class="btn btn-go" type="button" data-pick="private">להרשמה לשיעור פרטי</button></p><p class="sc-note">4–5 אנשים: מחיר לפי בקשה · אין שיעור פרטי שמתחיל ב־10:00${early ? " · עד 5.2 שיעורי אחר הצהריים מתחילים חצי שעה מוקדם יותר" : ""}</p>`]
   };
   const html = `
     <div class="sc-hub">
@@ -1097,7 +1107,11 @@ function scRender() {
   root.innerHTML = html.replace(/\d[\d:.]*–\d[\d:.]*/g, m => `<span dir="ltr">${m}</span>`);
   const show = id => { root.querySelector(".sc-hub").hidden = !!id; root.querySelectorAll(".sc-page").forEach(p => p.hidden = p.dataset.scp !== id);
     const pan = root.closest(".sheet-panel"); if (pan) pan.scrollTop = 0; };
-  root.addEventListener("click", e => { const t = e.target.closest("[data-sc]"); if (t) show(t.dataset.sc); if (e.target.closest(".sc-back")) show(null); });
+  // tapping a lesson type opens the sign-up window with what we already know filled in
+  const pick = el => { const name = el.querySelector("h4") ? el.querySelector("h4").textContent : "שיעור פרטי"; const price = el.querySelector(".sc-buy b");
+    window.lsPick && window.lsPick(el.dataset.pick, name + (price ? " · " + price.textContent : "")); openSheet.keep = true; openSheet("lessons"); };
+  root.addEventListener("keydown", e => { const c = e.target.closest(".sc-card[data-pick]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(c); } });
+  root.addEventListener("click", e => { const c = e.target.closest("[data-pick]"); if (c) { pick(c); return; } const t = e.target.closest("[data-sc]"); if (t) show(t.dataset.sc); if (e.target.closest(".sc-back")) show(null); });
   root.scShow = show;
 }
 scRender();
@@ -1675,9 +1689,32 @@ const markLate = () => { const l = lateNow(); document.querySelectorAll("[data-l
   const form = document.getElementById("ls-form"), done = document.getElementById("ls-done"), sw = [...form.querySelectorAll("[data-ls]")];
   let sport = "";
   sw.forEach(b => b.addEventListener("click", () => { sport = b.dataset.ls; sw.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); }));
+  // what each Ski Cool lesson type already tells us: [sport, days, level, note for the team]
+  const PICKS = {
+    "kids-ski": ["Ski","6","","Ski Cool group lesson: kids ski (5-12), 6 days"],
+    "kids-sb": ["Snowboard","6","","Ski Cool group lesson: kids snowboard (8-12), 6 days"],
+    "adult-ski": ["Ski","6","","Ski Cool group lesson: adults ski (13+), 6 days"],
+    "adult-sb": ["Snowboard","6","","Ski Cool group lesson: adults snowboard (13+), 6 days"],
+    "cool-ride": ["","6","","Ski Cool Cool Ride: teens 12-16, 6 days"],
+    "cool-mountain": ["","6","Advanced","Ski Cool Cool Mountain: off-piste 16+, 6 days"],
+    "fat-bike": ["","1","","Ski Cool experience: fat bike"],
+    "night": ["","1","","Ski Cool experience: night ski / splitboard touring"],
+    "photo": ["Ski","1","","Ski Cool experience: kids ski photo challenge"],
+    "private": ["","","","Ski Cool private lesson"]
+  };
+  const pickBox = document.getElementById("ls-pick");
+  const setSport = v => { sport = v; sw.forEach(x => x.setAttribute("aria-pressed", x.dataset.ls === v ? "true" : "false")); };
+  let last = null;
+  window.lsPick = (id, label) => { const pk = PICKS[id]; if (!pk) return; last = [id, label];
+    done.hidden = true; form.hidden = false; form.querySelector("button[type=submit]").disabled = false;
+    setSport(pk[0]); form.elements.d.value = pk[1]; if (pk[2]) form.elements.l.value = pk[2]; form.elements.x.value = pk[3];
+    pickBox.firstChild.textContent = "נבחר: " + label; pickBox.hidden = false; };
+  window.lsClear = () => { last = null; pickBox.hidden = true; setSport(""); form.elements.d.value = ""; form.elements.l.value = ""; form.elements.x.value = ""; };
+  pickBox.querySelector("button").addEventListener("click", () => window.lsClear());
   document.getElementById("ls-again").addEventListener("click", () => {
     done.hidden = true; form.reset(); sport = ""; sw.forEach(x => x.setAttribute("aria-pressed", "false"));
     form.querySelector("button[type=submit]").disabled = false; form.hidden = false;
+    if (last) window.lsPick(...last); // the next participant keeps the same lesson type
   });
   form.addEventListener("submit", e => {
     e.preventDefault();
@@ -1703,6 +1740,8 @@ let sheetMode = null, lastFocus = null;
 function openSheet(mode, focusI, solo){
   markLate();
   { const r = document.querySelector("#skicool .sc-root"); r && r.scShow && r.scShow(null); } // Ski Cool prices always open on the 4 tiles
+  if (mode === "lessons" && !openSheet.keep && window.lsClear) window.lsClear(); // a plain sign-up starts empty
+  openSheet.keep = false;
   if (mode !== "search" && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
   CATS.forEach(c => store.appendChild(c.sec));
   const one = CATS.find(c => c.id === mode);
