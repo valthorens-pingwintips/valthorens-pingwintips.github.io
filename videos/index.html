@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- עמוד סרטוני הדרך: מהמלון לנקודת ההדרכות, לחנות הציוד ולספא. נשלח ישירות ללקוחות.
+     להוספת סרטון: שמים בתיקייה הזאת mp4 + jpg באותו שם, ומוסיפים שורה ל-VIDEOS למטה. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="סרטונים קצרים שמראים את הדרך מהמלון לנקודת המפגש להדרכות, לחנות הציוד ולספא.">
+<meta property="og:title" content="איך מגיעים? סרטוני הדרך מהמלון">
+<meta property="og:description" content="בוחרים מלון ורואים את הדרך להדרכות, לחנות הציוד ולספא.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valthorens-pingwintips.github.io/videos/">
+<meta property="og:image" content="https://valthorens-pingwintips.github.io/videos/hero.jpg">
+<meta name="theme-color" content="#1E2235">
+<title>איך מגיעים? · צוות פינגווין ואל טורנס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--navy:#1E2235;--navy-2:#2B3150;--navy-line:#343B5C;--tq:#4CCDD6;--on-dark:#EEF2F7;--on-dark-2:#C9CFDC;--he:"Heebo",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--on-dark);font:400 17px/1.55 var(--he)}
+h1,h2,p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.top{background:linear-gradient(180deg,rgba(20,24,40,.35),var(--navy)),url(hero.jpg) center 40%/cover}
+.top .wrap{padding-block:22px 28px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+.brand img{display:block;width:104px;height:auto}
+h1{margin-top:56px;font-size:clamp(38px,10vw,60px);font-weight:900;line-height:1.05}
+.lede{margin-top:10px;font-size:18px;text-wrap:balance}
+
+.pick{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid var(--navy-line)}
+.pick .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+.pick button{min-height:44px;padding:0 16px;border:1.5px solid var(--navy-line);border-radius:999px;background:var(--navy-2);color:var(--on-dark);font:700 16px var(--he);cursor:pointer}
+.pick button:hover{border-color:var(--tq)}
+.pick button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:var(--navy)}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:36px 28px;padding-block:28px 56px}
+.vid{display:flex;flex-direction:column;gap:8px}
+.vid h2{font-size:23px;font-weight:800;line-height:1.25}
+.vid h2 span{display:block}
+.vid h2 .to{color:var(--tq)}
+.vid p{font-size:15px;color:var(--on-dark-2)}
+.vid video{display:block;width:100%;aspect-ratio:9/16;margin-top:auto;border-radius:16px;background:#14182A;object-fit:cover}
+.vid video:fullscreen{object-fit:contain;border-radius:0}
+@media (max-width:640px){.pick .wrap{padding-inline:14px;gap:6px}.pick button{padding:0 12px;font-size:15px}.list{grid-template-columns:minmax(0,420px);justify-content:center}}
+
+footer{border-top:1px solid var(--navy-line);padding-block:22px 32px;font-size:15px;color:var(--on-dark-2)}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tq);font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span>צוות פינגווין · ואל טורנס</span><img src="logo.png" alt="Pingwin" width="231" height="63"></div>
+  <h1>איך מגיעים?</h1>
+  <p class="lede">בוחרים מלון ורואים את הדרך, צעד אחר צעד.</p>
+</div></header>
+<nav class="pick" aria-label="בחירת מלון"><div class="wrap" id="pick"></div></nav>
+<main class="wrap list" id="list"></main>
+<footer><div class="wrap"><a href="../">להמלצות של צוות פינגווין</a></div></footer>
+<script>
+// המלונות, לפי סדר הכפתורים. המפתח הוא גם הקישור הישיר: /videos/#montana
+const HOTELS = {montana:"מונטנה", cheval:"שבל בלאנק", pleinsud:"פליין סוד", kashmir:"קשמיר"};
+const SCHOOL = "נקודת המפגש להדרכות", SHOP = "חנות הציוד אסקיאדור", SPA = "Le Board, מרכז הספורט והספא";
+// file = שם הקובץ בתיקייה, hotels = באילו מלונות הוא מופיע, from ← to = הכותרת
+const VIDEOS = [
+  {file:"montana-skicool", hotels:["montana"], from:"מונטנה", to:SCHOOL, len:"0:37"},
+  {file:"cheval-montana-eskiador", hotels:["montana","cheval"], from:"מונטנה / שבל בלאנק", to:SHOP, len:"0:40"},
+  {file:"cheval-blanc-le-board", hotels:["cheval","montana"], from:"שבל בלאנק / מונטנה", to:SPA, len:"1:13", note:"הסרטון מתחיל בכניסה לשבל בלאנק"},
+  {file:"plein-sud-skicool", hotels:["pleinsud"], from:"פליין סוד", to:SCHOOL, len:"1:20"},
+  {file:"plein-sud-eskiador", hotels:["pleinsud"], from:"פליין סוד", to:SHOP, len:"0:39"},
+  {file:"kashmir-skicool", hotels:["kashmir"], from:"קשמיר", to:SCHOOL, len:"1:00"}
+];
+const pick = document.getElementById("pick"), list = document.getElementById("list");
+
+for (const v of VIDEOS) {
+  const el = document.createElement("article");
+  el.className = "vid"; el.dataset.hotels = v.hotels.join(" ");
+  el.innerHTML = `<h2><span>${v.from}</span><span class="to">← ${v.to}</span></h2><p>${v.len} דק׳${v.note ? " · " + v.note : ""}</p>
+    <video controls playsinline preload="none" poster="${v.file}.jpg" src="${v.file}.mp4" aria-label="הדרך מ${v.from} אל ${v.to}"></video>`;
+  list.append(el);
+}
+// סרטון אחד מתנגן בכל פעם
+list.addEventListener("play", e => { for (const x of list.querySelectorAll("video")) if (x !== e.target) x.pause(); }, true);
+
+for (const [k, name] of [["", "כל המלונות"], ...Object.entries(HOTELS)]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.k = k; b.textContent = name;
+  b.onclick = () => { history.replaceState(null, "", k ? "#" + k : location.pathname); show(); };
+  pick.append(b);
+}
+function show() {
+  const k = HOTELS[location.hash.slice(1)] ? location.hash.slice(1) : "";
+  for (const b of pick.children) b.setAttribute("aria-pressed", b.dataset.k === k);
+  for (const el of list.children) {
+    el.hidden = !!k && !el.dataset.hotels.split(" ").includes(k);
+    if (el.hidden) el.querySelector("video").pause();
+  }
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
