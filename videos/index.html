@@ -29,6 +29,9 @@ h1,h2,p{margin:0}
 .top{background:linear-gradient(180deg,rgba(20,24,40,.35),var(--navy)),url(hero.jpg) center 40%/cover}
 .top .wrap{padding-block:22px 28px}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 18px;border-radius:999px;background:#fff;color:var(--navy);font-size:16px;text-decoration:none}
+.back:hover{background:var(--tq)}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .brand img{display:block;width:104px;height:auto}
 h1{margin-top:56px;font-size:clamp(38px,10vw,60px);font-weight:900;line-height:1.05}
 .lede{margin-top:10px;font-size:18px;text-wrap:balance}
@@ -54,18 +57,18 @@ h1{margin-top:56px;font-size:clamp(38px,10vw,60px);font-weight:900;line-height:1
 @media (max-width:640px){.pick{position:static}.pick .wrap{padding-inline:14px;gap:6px}.pick button{padding:0 12px;font-size:15px}.list{grid-template-columns:minmax(0,420px);justify-content:center}}
 
 footer{border-top:1px solid var(--navy-line);padding-block:22px 32px;font-size:15px;color:var(--on-dark-2)}
-footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tq);font-weight:700}
+footer .back{font-weight:700}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand"><span>צוות פינגווין · ואל טורנס</span><img src="logo.png" alt="Pingwin" width="231" height="63"></div>
+  <div class="brand"><a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>חזרה להמלצות</a><img src="logo.png" alt="Pingwin" width="231" height="63"></div>
   <h1>איך מגיעים?</h1>
   <p class="lede">בוחרים מלון ורואים את הדרך, צעד אחר צעד.</p>
 </div></header>
 <nav class="pick" aria-label="בחירת מלון"><div class="wrap" id="pick"></div></nav>
 <main class="wrap list" id="list"></main>
-<footer><div class="wrap"><a href="../">להמלצות של צוות פינגווין</a></div></footer>
+<footer><div class="wrap"><a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>חזרה להמלצות</a></div></footer>
 <script>
 // המלונות, לפי סדר הכפתורים. המפתח הוא גם הקישור הישיר: /videos/#montana
 const HOTELS = {montana:"מונטנה", cheval:"שבל בלאנק", pleinsud:"פליין סוד", kashmir:"קשמיר"};
