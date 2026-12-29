@@ -72,8 +72,8 @@ footer .back{font-weight:700}
 <footer><div class="wrap"><a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>חזרה להמלצות</a></div></footer>
 <script>
 // המלונות, לפי סדר הכפתורים. המפתח הוא גם הקישור הישיר: /videos/#montana
-const HOTELS = {montana:"מונטנה", cheval:"שבל בלאנק", pleinsud:"פליין סוד", kashmir:"קשמיר"};
-const SCHOOL = "נקודת המפגש להדרכות", SHOP = "חנות הציוד אסקיאדור", SPA = "Le Board, מרכז הספורט והספא";
+const HOTELS = {montana:"מונטנה", cheval:"שבל בלאנק", pleinsud:"פליין סוד", kashmir:"קשמיר", clubsoleil:"קלאב סוליי"};
+const SCHOOL = "נקודת המפגש להדרכות", SHOP = "חנות הציוד אסקיאדור", SPA = "Le Board, מרכז הספורט והספא", ESF = "בית הספר לסקי ESF";
 // file = שם הקובץ בתיקייה, hotels = באילו מלונות הוא מופיע, from ← to = הכותרת
 const VIDEOS = [
   {file:"montana-skicool", hotels:["montana"], from:"מונטנה", to:SCHOOL, len:"0:37"},
@@ -81,7 +81,8 @@ const VIDEOS = [
   {file:"cheval-blanc-le-board", hotels:["cheval","montana"], from:"שבל בלאנק / מונטנה", to:SPA, len:"1:13", note:"הסרטון מתחיל בכניסה לשבל בלאנק"},
   {file:"plein-sud-skicool", hotels:["pleinsud"], from:"פליין סוד", to:SCHOOL, len:"1:20"},
   {file:"plein-sud-eskiador", hotels:["pleinsud"], from:"פליין סוד", to:SHOP, len:"0:39"},
-  {file:"kashmir-skicool", hotels:["kashmir"], from:"קשמיר", to:SCHOOL, len:"1:00"}
+  {file:"kashmir-skicool", hotels:["kashmir"], from:"קשמיר", to:SCHOOL, len:"1:00"},
+  {file:"club-soleil-esf", hotels:["clubsoleil"], from:"קלאב סוליי", to:ESF, len:"1:07", note:"לה מניור"}
 ];
 const pick = document.getElementById("pick"), list = document.getElementById("list");
 
